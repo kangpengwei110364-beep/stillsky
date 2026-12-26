@@ -1428,6 +1428,190 @@
       cursor: pointer;
     }
 
+    /* ---------- Smart PWA Fullscreen Install Pill & 2-Step iOS Visual Guide ---------- */
+    .pwa-pill {
+      position: fixed;
+      left: 50%;
+      top: calc(58px + var(--safe-top));
+      transform: translateX(-50%) translateY(-8px) scale(0.95);
+      z-index: 21;
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      padding: 6px 8px 6px 12px;
+      border-radius: 999px;
+      background: rgba(10, 16, 32, 0.72);
+      border: 1px solid rgba(255, 226, 174, 0.2);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.36);
+      font-size: 11.5px;
+      letter-spacing: 0.04em;
+      color: rgba(248, 250, 255, 0.9);
+      white-space: nowrap;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 320ms ease, transform 380ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .pwa-pill.show {
+      opacity: 1;
+      pointer-events: auto;
+      transform: translateX(-50%) translateY(0) scale(1);
+    }
+    .pwa-pill-cta {
+      height: 24px;
+      padding: 0 10px;
+      border-radius: 999px;
+      border: none;
+      background: rgba(246, 190, 109, 0.22);
+      color: #fff2d2;
+      font-family: inherit;
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: 0.05em;
+      cursor: pointer;
+    }
+    .pwa-pill-close {
+      width: 22px;
+      height: 22px;
+      padding: 0;
+      border-radius: 50%;
+      border: none;
+      background: transparent;
+      color: rgba(208, 220, 244, 0.56);
+      font-size: 14px;
+      line-height: 1;
+      cursor: pointer;
+    }
+
+    .pwa-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 48;
+      background: rgba(3, 6, 16, 0.62);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      padding: 16px calc(16px + var(--safe-right)) calc(22px + var(--safe-bottom)) calc(16px + var(--safe-left));
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 280ms ease;
+    }
+    .pwa-backdrop.open { opacity: 1; pointer-events: auto; }
+    .pwa-sheet {
+      width: 100%;
+      max-width: 390px;
+      padding: 20px 20px 18px;
+      border-radius: 26px;
+      background: rgba(10, 16, 32, 0.92);
+      border: 1px solid rgba(226, 236, 255, 0.16);
+      box-shadow: 0 24px 64px rgba(0, 0, 0, 0.6), inset 0 1px 0 rgba(255, 255, 255, 0.12);
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      transform: translateY(18px) scale(0.98);
+      transition: transform 340ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .pwa-backdrop.open .pwa-sheet { transform: translateY(0) scale(1); }
+    .pwa-hero {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .pwa-hero img {
+      width: 48px;
+      height: 48px;
+      border-radius: 13px;
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.45);
+      flex-shrink: 0;
+    }
+    .pwa-hero-text {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+      flex: 1;
+    }
+    .pwa-hero-title {
+      font-size: 15px;
+      font-weight: 500;
+      letter-spacing: 0.06em;
+      color: var(--text-main);
+    }
+    .pwa-hero-sub {
+      font-size: 11.5px;
+      color: var(--text-sub);
+      letter-spacing: 0.03em;
+    }
+    .pwa-steps {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .pwa-step {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      padding: 11px 13px;
+      border-radius: 16px;
+      background: rgba(255, 255, 255, 0.045);
+      border: 1px solid rgba(226, 236, 255, 0.09);
+      font-size: 13px;
+      color: rgba(246, 249, 255, 0.92);
+      line-height: 1.5;
+    }
+    .pwa-step-num {
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      background: rgba(246, 190, 109, 0.2);
+      color: #ffe7b8;
+      font-size: 11.5px;
+      font-weight: 500;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .pwa-inline-icon {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 22px;
+      height: 22px;
+      margin: 0 3px;
+      border-radius: 6px;
+      background: rgba(255, 255, 255, 0.1);
+      color: #9ec5ff;
+      vertical-align: -5px;
+    }
+    .pwa-inline-icon svg { width: 14px; height: 14px; }
+    .pwa-foot-btn {
+      width: 100%;
+      height: 38px;
+      border-radius: 999px;
+      border: 1px solid var(--mood-border);
+      background: linear-gradient(180deg, var(--mood-soft) 0%, rgba(16, 23, 40, 0.9) 100%);
+      color: var(--mood-core);
+      font-family: inherit;
+      font-size: 13px;
+      letter-spacing: 0.08em;
+      cursor: pointer;
+    }
+    .log-install-link {
+      align-self: flex-start;
+      margin-top: 8px;
+      border: none;
+      background: transparent;
+      color: rgba(255, 224, 166, 0.78);
+      font-family: inherit;
+      font-size: 11px;
+      letter-spacing: 0.06em;
+      padding: 4px 0;
+      cursor: pointer;
+    }
+
     @media (max-width: 360px) {
       .mood-grid { gap: 6px; }
       .mood-btn { font-size: 11px; padding: 7px 2px 6px; }
@@ -1680,6 +1864,7 @@
           <span id="logBannerText">昨晚睡后，有 3 束远方的光回亮了你</span>
         </div>
         <div class="log-list" id="logList"></div>
+        <button type="button" class="log-install-link" id="logInstallBtn" style="display:none;">+ 把「静空」添加到主屏幕（全屏无地址栏）</button>
       </div>
     </div>
 
@@ -1691,6 +1876,29 @@
       <div class="card-actions">
         <a class="card-save-btn" id="cardSaveLink" download="stillsky-card.png" href="#">保存星卡</a>
         <button type="button" class="card-close-btn" id="cardCloseBtn">关闭</button>
+      </div>
+    </div>
+
+    <!-- Smart PWA Install Pill (auto-hidden when already running fullscreen as App!) -->
+    <aside class="pwa-pill" id="pwaPill" aria-live="polite">
+      <span id="pwaPillText">添加到桌面 · 全屏沉浸夜空</span>
+      <button type="button" class="pwa-pill-cta" id="pwaPillCta">安装指引</button>
+      <button type="button" class="pwa-pill-close" id="pwaPillClose" aria-label="暂不提醒">×</button>
+    </aside>
+
+    <!-- 2-Step iOS Safari / In-App Browser Visual Guide Sheet -->
+    <div class="pwa-backdrop" id="pwaBackdrop" aria-hidden="true">
+      <div class="pwa-sheet" role="dialog" aria-modal="true" aria-label="添加到主屏幕指引">
+        <div class="pwa-hero">
+          <img src="./apple-touch-icon.png" alt="静空图标" />
+          <div class="pwa-hero-text">
+            <span class="pwa-hero-title">把「静空」放到桌面</span>
+            <span class="pwa-hero-sub" id="pwaHeroSub">隐藏浏览器地址栏，像原生 App 一样全屏运行</span>
+          </div>
+          <button type="button" class="composer-close" id="pwaSheetClose" aria-label="关闭">×</button>
+        </div>
+        <div class="pwa-steps" id="pwaSteps"></div>
+        <button type="button" class="pwa-foot-btn" id="pwaDoneBtn">我知道了</button>
       </div>
     </div>
   </main>
@@ -6077,6 +6285,8 @@
         const isOpen = demoWrapEl.classList.toggle("open");
         demoToggleBtn.classList.toggle("active", isOpen);
         demoToggleBtn.setAttribute("aria-expanded", String(isOpen));
+        const pPill = document.getElementById("pwaPill");
+        if (isOpen && pPill) pPill.classList.remove("show");
       });
 
       simRemoteBtn.addEventListener("click", () => { ensureAudio(); releaseLight({ isRemote: true, moodKey: MOOD_KEYS[Math.floor(Math.random() * MOOD_KEYS.length)] }); });
@@ -6327,6 +6537,133 @@
         arrivalVeilEl.addEventListener("click", () => { ensureAudio(); dismissArrival(); });
         setTimeout(dismissArrival, 2400);
       }
+
+      /* ---------------------------------------------------------
+       * 15. PWA Service Worker & Smart Platform Install Guide
+       * --------------------------------------------------------- */
+      if ("serviceWorker" in navigator && /^https?:$/.test(location.protocol)) {
+        window.addEventListener("load", () => {
+          navigator.serviceWorker.register("./sw.js").catch(() => {});
+        });
+      }
+
+      const pwaPillEl = document.getElementById("pwaPill");
+      const pwaPillTextEl = document.getElementById("pwaPillText");
+      const pwaPillCtaBtn = document.getElementById("pwaPillCta");
+      const pwaPillCloseBtn = document.getElementById("pwaPillClose");
+      const pwaBackdropEl = document.getElementById("pwaBackdrop");
+      const pwaStepsEl = document.getElementById("pwaSteps");
+      const pwaSheetCloseBtn = document.getElementById("pwaSheetClose");
+      const pwaDoneBtn = document.getElementById("pwaDoneBtn");
+      const logInstallBtn = document.getElementById("logInstallBtn");
+
+      const isStandalone = () =>
+        (window.matchMedia && window.matchMedia("(display-mode: standalone)").matches) ||
+        window.navigator.standalone === true;
+      const ua = navigator.userAgent || "";
+      const isInApp = /MicroMessenger|QQ\/|AlipayClient|Weibo/i.test(ua);
+      const isIOS = /iPad|iPhone|iPod/.test(ua) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+      const PWA_DISMISS_KEY = "stillsky_pwa_dismissed";
+      let deferredInstallPrompt = null;
+      let pwaShownOnce = false;
+
+      function openPwaGuide() {
+        if (!pwaBackdropEl || !pwaStepsEl) return;
+        if (isInApp) {
+          pwaStepsEl.innerHTML = `
+            <div class="pwa-step"><span class="pwa-step-num">1</span><span>轻点右上角 <strong>「···」</strong> 菜单</span></div>
+            <div class="pwa-step"><span class="pwa-step-num">2</span><span>选择 <strong>「在浏览器中打开」</strong>，再用系统浏览器添加到主屏幕</span></div>
+          `;
+        } else if (isIOS) {
+          pwaStepsEl.innerHTML = `
+            <div class="pwa-step"><span class="pwa-step-num">1</span><span>轻点 Safari 底部的<span class="pwa-inline-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="m7 8 5-5 5 5"/><path d="M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"/></svg></span><strong>分享</strong>按钮</span></div>
+            <div class="pwa-step"><span class="pwa-step-num">2</span><span>向下滑并选择<span class="pwa-inline-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M12 8v8M8 12h8"/></svg></span><strong>添加到主屏幕</strong></span></div>
+            <div class="pwa-step"><span class="pwa-step-num">3</span><span>回到桌面点<strong>「静空」</strong>图标，即享无地址栏全屏雪夜</span></div>
+          `;
+        } else {
+          pwaStepsEl.innerHTML = `
+            <div class="pwa-step"><span class="pwa-step-num">1</span><span>轻点浏览器右上角菜单，选择 <strong>「安装应用 / 添加到主屏幕」</strong></span></div>
+            <div class="pwa-step"><span class="pwa-step-num">2</span><span>从桌面点<strong>「静空」</strong>图标启动，即可全屏秒开</span></div>
+          `;
+        }
+        closeLogSheet();
+        pwaBackdropEl.classList.add("open");
+        pwaBackdropEl.setAttribute("aria-hidden", "false");
+        if (pwaPillEl) pwaPillEl.classList.remove("show");
+      }
+
+      function closePwaGuide() {
+        if (!pwaBackdropEl) return;
+        pwaBackdropEl.classList.remove("open");
+        pwaBackdropEl.setAttribute("aria-hidden", "true");
+      }
+
+      function maybeShowPwaPill() {
+        if (pwaShownOnce || isStandalone()) return;
+        try { if (localStorage.getItem(PWA_DISMISS_KEY) === "1") return; } catch {}
+        if (!pwaPillEl) return;
+        pwaShownOnce = true;
+        if (pwaPillTextEl) {
+          pwaPillTextEl.textContent = isInApp ? "在浏览器打开可全屏体验" : "添加到桌面 · 全屏沉浸夜空";
+        }
+        if (pwaPillCtaBtn) {
+          pwaPillCtaBtn.textContent = deferredInstallPrompt ? "立即安装" : "怎么装";
+        }
+        pwaPillEl.classList.add("show");
+      }
+
+      if (!isStandalone()) {
+        if (logInstallBtn) {
+          logInstallBtn.style.display = "inline-flex";
+          logInstallBtn.addEventListener("click", () => {
+            if (deferredInstallPrompt) {
+              deferredInstallPrompt.prompt();
+              deferredInstallPrompt = null;
+            } else {
+              openPwaGuide();
+            }
+          });
+        }
+        // Only nudge gently AFTER user settles into the night sky (9.5s) — never slam on first frame!
+        setTimeout(() => {
+          if (!demoWrapEl.classList.contains("open") && !noteCardEl.classList.contains("show")) {
+            maybeShowPwaPill();
+          }
+        }, 9500);
+      }
+
+      window.addEventListener("beforeinstallprompt", (e) => {
+        e.preventDefault();
+        deferredInstallPrompt = e;
+        if (pwaPillCtaBtn) pwaPillCtaBtn.textContent = "立即安装";
+      });
+      window.addEventListener("appinstalled", () => {
+        deferredInstallPrompt = null;
+        if (pwaPillEl) pwaPillEl.classList.remove("show");
+        if (logInstallBtn) logInstallBtn.style.display = "none";
+      });
+
+      if (pwaPillCtaBtn) pwaPillCtaBtn.addEventListener("click", () => {
+        if (deferredInstallPrompt) {
+          deferredInstallPrompt.prompt();
+          deferredInstallPrompt = null;
+          pwaPillEl.classList.remove("show");
+        } else {
+          openPwaGuide();
+        }
+      });
+      if (pwaPillCloseBtn) pwaPillCloseBtn.addEventListener("click", () => {
+        pwaPillEl.classList.remove("show");
+        try { localStorage.setItem(PWA_DISMISS_KEY, "1"); } catch {}
+      });
+      if (pwaSheetCloseBtn) pwaSheetCloseBtn.addEventListener("click", closePwaGuide);
+      if (pwaDoneBtn) pwaDoneBtn.addEventListener("click", () => {
+        closePwaGuide();
+        try { localStorage.setItem(PWA_DISMISS_KEY, "1"); } catch {}
+      });
+      if (pwaBackdropEl) pwaBackdropEl.addEventListener("click", (e) => {
+        if (e.target === pwaBackdropEl) closePwaGuide();
+      });
     })();
   </script>
 </body>
