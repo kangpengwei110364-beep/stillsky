@@ -1,5 +1,5 @@
 /* Stillsky (静空) — Lightweight Offline & Fast-Load Service Worker */
-const CACHE_NAME = "stillsky-v1";
+const CACHE_NAME = "stillsky-20261228-181226";
 const PRECACHE_ASSETS = [
   "./",
   "./index.html",

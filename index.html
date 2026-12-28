@@ -76,6 +76,14 @@
       background: #040713;
     }
 
+    .camera-stage {
+      position: absolute;
+      inset: 0;
+      transform-origin: 0 0;
+      will-change: transform;
+      z-index: 1;
+    }
+
     .canvas-layer {
       position: absolute;
       inset: 0;
@@ -181,19 +189,35 @@
       justify-self: start;
       display: inline-flex;
       align-items: center;
-      gap: 7px;
+      gap: 6px;
       height: 30px;
-      padding: 0 11px 0 9px;
+      padding: 0 10px 0 9px;
       border-radius: 999px;
       background: rgba(8, 12, 24, 0.28);
       border: 1px solid rgba(255, 255, 255, 0.08);
       backdrop-filter: blur(12px);
       -webkit-backdrop-filter: blur(12px);
       box-shadow: 0 4px 16px rgba(0, 0, 0, 0.16);
+      font-family: inherit;
       font-size: 11px;
       letter-spacing: 0.04em;
-      color: rgba(220, 230, 248, 0.72);
+      color: rgba(220, 230, 248, 0.78);
       white-space: nowrap;
+      pointer-events: auto;
+      cursor: pointer;
+      outline: none;
+      transition: background-color 220ms ease, border-color 220ms ease, transform 160ms cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+    .signal-pill:hover {
+      background: rgba(18, 26, 46, 0.44);
+      border-color: rgba(255, 255, 255, 0.18);
+    }
+    .signal-pill:active { transform: scale(0.93); }
+    .signal-caret {
+      font-size: 12px;
+      line-height: 1;
+      opacity: 0.48;
+      margin-left: -1px;
     }
 
     .signal-dot {
@@ -232,7 +256,15 @@
       justify-self: end;
       display: inline-flex;
       align-items: center;
-      gap: 6px;
+      gap: 2px;
+      height: 30px;
+      padding: 0 3px;
+      border-radius: 999px;
+      background: rgba(8, 12, 24, 0.28);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.16);
       pointer-events: auto;
     }
 
@@ -240,38 +272,30 @@
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      width: 30px;
-      height: 30px;
+      width: 26px;
+      height: 24px;
       padding: 0;
-      border-radius: 50%;
-      background: rgba(8, 12, 24, 0.28);
-      border: 1px solid rgba(255, 255, 255, 0.08);
-      color: rgba(220, 230, 248, 0.68);
+      border-radius: 999px;
+      background: transparent;
+      border: none;
+      color: rgba(218, 228, 248, 0.62);
       font-family: inherit;
       cursor: pointer;
-      backdrop-filter: blur(12px);
-      -webkit-backdrop-filter: blur(12px);
-      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.16);
       transition:
-        color 240ms ease,
-        border-color 260ms ease,
-        background-color 260ms ease,
-        box-shadow 260ms ease,
+        color 220ms ease,
+        background-color 220ms ease,
         transform 180ms cubic-bezier(0.34, 1.56, 0.64, 1);
       outline: none;
     }
 
     .icon-pill:hover {
       color: var(--text-main);
-      border-color: rgba(255, 255, 255, 0.2);
-      background: rgba(18, 26, 46, 0.42);
+      background: rgba(255, 255, 255, 0.08);
     }
-    .icon-pill:active { transform: scale(0.88); }
+    .icon-pill:active { transform: scale(0.86); }
     .icon-pill.active {
       color: var(--mood-core);
-      border-color: rgba(255, 255, 255, 0.12);
-      background: radial-gradient(circle at 50% 60%, var(--mood-soft) 0%, rgba(14, 20, 36, 0.34) 76%);
-      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.18), 0 0 14px var(--mood-soft);
+      background: radial-gradient(circle at 50% 50%, var(--mood-soft) 0%, transparent 82%);
     }
     .icon-pill svg { width: 13.5px; height: 13.5px; display: block; }
 
@@ -411,13 +435,16 @@
 
     .hud-hint {
       font-size: 11px;
-      letter-spacing: 0.07em;
-      color: var(--text-faint);
+      letter-spacing: 0.09em;
+      color: rgba(232, 240, 255, 0.68);
       white-space: nowrap;
-      text-shadow: 0 1px 10px rgba(0, 0, 0, 0.65);
-      transition: opacity 380ms ease;
+      text-shadow: 0 1px 10px rgba(0, 0, 0, 0.72);
+      transition: opacity 380ms ease, color 220ms ease;
+      pointer-events: auto;
+      cursor: pointer;
     }
-    .top-hud.has-whisper .hud-hint { opacity: 0; }
+    .hud-hint:hover { color: rgba(255, 244, 214, 0.92); }
+    .top-hud.has-whisper .hud-hint { opacity: 0; pointer-events: none; }
 
     .whisper {
       position: absolute;
@@ -618,6 +645,134 @@
       border: none;
       box-shadow: none;
     }
+    .bottom-dock.is-charging .mood-btn,
+    .bottom-dock.is-charging .mood-thumb {
+      opacity: 0.06;
+      pointer-events: none;
+    }
+    .hold-prompt {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 3px;
+      pointer-events: none;
+      opacity: 0;
+      transform: translateY(5px);
+      transition: opacity 280ms ease, transform 340ms cubic-bezier(0.22, 1, 0.36, 1);
+      text-align: center;
+    }
+    .bottom-dock.is-charging .hold-prompt {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    .hold-prompt-text {
+      font-size: 13.5px;
+      font-weight: 500;
+      letter-spacing: 0.1em;
+      color: rgba(255, 246, 224, 0.96);
+      text-shadow: 0 2px 14px rgba(0, 0, 0, 0.72), 0 0 18px var(--mood-glow);
+    }
+    .hold-prompt-sub {
+      font-size: 10.5px;
+      letter-spacing: 0.07em;
+      color: rgba(226, 236, 255, 0.70);
+      text-shadow: 0 1px 10px rgba(0, 0, 0, 0.72);
+    }
+    .launch-btn.charge-ready .ring-prog {
+      stroke: #ffe9ad;
+      filter: drop-shadow(0 0 8px rgba(255, 226, 150, 0.85));
+    }
+    .bottom-dock.is-lit-choice {
+      opacity: 0;
+      pointer-events: none;
+      transform: translateY(14px);
+    }
+    .bottom-dock {
+      transition: opacity 320ms ease, transform 380ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .lit-choice-bar {
+      position: fixed;
+      left: 50%;
+      bottom: calc(28px + var(--safe-bottom));
+      z-index: 28;
+      width: min(calc(100% - 36px), 328px);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+      padding: 16px 16px 12px;
+      border-radius: 22px;
+      background: linear-gradient(180deg, rgba(16, 22, 38, 0.80) 0%, rgba(10, 14, 26, 0.88) 100%);
+      border: 1px solid rgba(255, 232, 180, 0.24);
+      box-shadow: 0 18px 46px rgba(0, 0, 0, 0.56), inset 0 1px 0 rgba(255, 244, 214, 0.14);
+      backdrop-filter: blur(18px) saturate(135%);
+      -webkit-backdrop-filter: blur(18px) saturate(135%);
+      opacity: 0;
+      pointer-events: none;
+      transform: translate(-50%, 16px) scale(0.96);
+      transition: opacity 360ms ease, transform 420ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .lit-choice-bar.show {
+      opacity: 1;
+      pointer-events: auto;
+      transform: translate(-50%, 0) scale(1);
+    }
+    .lit-choice-title {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 13px;
+      font-weight: 500;
+      letter-spacing: 0.12em;
+      color: rgba(255, 244, 218, 0.96);
+    }
+    .lit-choice-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #ffe09a;
+      box-shadow: 0 0 10px rgba(255, 220, 142, 0.95);
+    }
+    .lit-choice-actions {
+      width: 100%;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+    .lit-btn {
+      height: 40px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      background: rgba(255, 255, 255, 0.06);
+      color: rgba(242, 246, 255, 0.94);
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 500;
+      letter-spacing: 0.06em;
+      cursor: pointer;
+      transition: transform 160ms ease, background-color 200ms ease, border-color 200ms ease;
+    }
+    .lit-btn:active { transform: scale(0.95); }
+    .lit-btn.primary {
+      border-color: var(--mood-border);
+      background: linear-gradient(180deg, var(--mood-soft) 0%, rgba(28, 34, 54, 0.85) 100%);
+      color: var(--mood-core);
+      box-shadow: 0 0 22px rgba(255, 214, 140, 0.18);
+    }
+    .lit-cancel-btn {
+      border: none;
+      background: transparent;
+      color: rgba(206, 220, 244, 0.56);
+      font-family: inherit;
+      font-size: 11px;
+      letter-spacing: 0.08em;
+      padding: 2px 10px;
+      cursor: pointer;
+    }
+    .lit-cancel-btn:hover { color: rgba(240, 246, 255, 0.82); }
 
     .mood-thumb {
       position: absolute;
@@ -648,12 +803,12 @@
       border-radius: 14px;
       border: none;
       background: transparent;
-      color: rgba(208, 222, 246, 0.44);
+      color: rgba(226, 236, 252, 0.68);
       font-family: inherit;
       font-size: 11px;
       letter-spacing: 0.08em;
       cursor: pointer;
-      text-shadow: 0 1px 8px rgba(0, 0, 0, 0.72);
+      text-shadow: 0 2px 12px rgba(0, 0, 0, 0.9), 0 0 6px rgba(4, 8, 18, 0.78);
       transition: color 260ms ease, transform 180ms cubic-bezier(0.34, 1.56, 0.64, 1);
       outline: none;
     }
@@ -665,8 +820,8 @@
       height: 8.5px;
       border-radius: 50%;
       background: var(--chip-color);
-      opacity: 0.48;
-      box-shadow: 0 0 8px rgba(0, 0, 0, 0.32);
+      opacity: 0.66;
+      box-shadow: 0 0 8px rgba(0, 0, 0, 0.42);
       transition: opacity 280ms ease, transform 320ms cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 340ms ease;
     }
     .mood-orb::after {
@@ -712,29 +867,36 @@
     .launch-side-right {
       justify-self: start;
       display: flex;
+      flex-direction: column;
       align-items: center;
-      padding-top: 11px;
+      gap: 6px;
+      padding-top: 12px;
     }
 
     .compose-trigger {
       display: inline-flex;
-      flex-direction: column;
       align-items: center;
       justify-content: center;
-      gap: 4px;
       width: 40px;
       height: 40px;
       border-radius: 50%;
-      border: 1px solid rgba(255, 255, 255, 0.08);
-      background: rgba(10, 15, 28, 0.24);
-      color: rgba(226, 236, 255, 0.56);
+      border: 1px solid rgba(255, 255, 255, 0.09);
+      background: rgba(8, 13, 26, 0.28);
+      color: rgba(232, 240, 255, 0.68);
       cursor: pointer;
-      backdrop-filter: blur(10px);
-      -webkit-backdrop-filter: blur(10px);
-      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.2);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.22);
       transition: transform 180ms cubic-bezier(0.34, 1.56, 0.64, 1), border-color 260ms ease, color 260ms ease, background-color 260ms ease, box-shadow 260ms ease;
       outline: none;
       flex-shrink: 0;
+    }
+    .compose-label {
+      font-size: 9.5px;
+      letter-spacing: 0.12em;
+      color: rgba(210, 224, 248, 0.48);
+      text-shadow: 0 1px 6px rgba(0, 0, 0, 0.7);
+      pointer-events: none;
     }
     .compose-trigger:hover {
       border-color: rgba(255, 255, 255, 0.2);
@@ -743,14 +905,23 @@
       box-shadow: 0 6px 18px rgba(0, 0, 0, 0.24), 0 0 16px var(--mood-soft);
     }
     .compose-trigger:active { transform: scale(0.9); }
-    .compose-trigger svg { width: 15px; height: 15px; }
+    .compose-trigger.nudge {
+      border-color: var(--mood-border);
+      color: var(--mood-core);
+      animation: composeNudge 2.4s ease-in-out 2;
+    }
+    @keyframes composeNudge {
+      0%, 100% { box-shadow: 0 4px 16px rgba(0, 0, 0, 0.22); }
+      50% { box-shadow: 0 4px 18px rgba(0, 0, 0, 0.22), 0 0 18px var(--mood-glow); }
+    }
+    .compose-trigger svg { width: 14.5px; height: 14.5px; }
 
-    /* Centered Sculpted Lantern Orb Launch Control */
+    /* Centered Sculpted Lantern Jewel Launch Control (echoing Stillsky logo!) */
     .launch-stack {
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 7px;
+      gap: 8px;
     }
 
     .launch-btn {
@@ -758,8 +929,8 @@
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      width: 62px;
-      height: 62px;
+      width: 64px;
+      height: 64px;
       padding: 0;
       border-radius: 50%;
       border: none;
@@ -776,20 +947,20 @@
     .launch-btn::before {
       content: "";
       position: absolute;
-      inset: -12px;
+      inset: -14px;
       border-radius: 50%;
-      background: radial-gradient(circle, var(--mood-soft) 0%, transparent 68%);
-      opacity: 0.72;
-      animation: orbBreath 3.6s ease-in-out infinite;
+      background: radial-gradient(circle, var(--mood-soft) 0%, transparent 66%);
+      opacity: 0.8;
+      animation: orbBreath 3.8s ease-in-out infinite;
       pointer-events: none;
       transition: opacity 280ms ease, transform 280ms ease;
     }
     @keyframes orbBreath {
-      0%, 100% { transform: scale(0.92); opacity: 0.52; }
-      50% { transform: scale(1.1); opacity: 0.92; }
+      0%, 100% { transform: scale(0.92); opacity: 0.56; }
+      50% { transform: scale(1.1); opacity: 0.96; }
     }
 
-    /* Inner frosted glass lantern sphere (clips gleam & charge bloom cleanly) */
+    /* Velvet frosted lantern dome (no harsh white plastic bevel!) */
     .launch-shell {
       position: relative;
       width: 100%;
@@ -799,14 +970,13 @@
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      border: 1px solid rgba(255, 255, 255, 0.18);
+      border: 1px solid rgba(255, 246, 224, 0.14);
       background:
-        radial-gradient(circle at 50% 68%, var(--mood-glow) 0%, var(--mood-soft) 48%, rgba(12, 18, 34, 0.78) 100%);
+        radial-gradient(circle at 50% 62%, var(--mood-glow) 0%, rgba(28, 38, 62, 0.42) 56%, rgba(8, 13, 26, 0.82) 100%);
       box-shadow:
-        0 10px 28px rgba(0, 0, 0, 0.4),
-        0 0 24px var(--mood-soft),
-        inset 0 1px 1px rgba(255, 255, 255, 0.24),
-        inset 0 -8px 18px rgba(0, 0, 0, 0.22);
+        0 10px 30px rgba(0, 0, 0, 0.42),
+        0 0 28px var(--mood-soft),
+        inset 0 0 18px rgba(0, 0, 0, 0.24);
       backdrop-filter: blur(14px);
       -webkit-backdrop-filter: blur(14px);
       transition: border-color 300ms ease, box-shadow 300ms ease;
@@ -881,38 +1051,45 @@
     .charge-ring {
       position: absolute;
       inset: -4px;
-      width: 70px;
-      height: 70px;
+      width: 72px;
+      height: 72px;
       transform: rotate(-90deg);
       pointer-events: none;
     }
     .charge-ring circle {
       fill: none;
-      stroke-width: 1.75;
+      stroke-width: 1.5;
     }
     .charge-ring .ring-track {
-      stroke: rgba(255, 255, 255, 0.1);
+      stroke: rgba(255, 248, 232, 0.08);
     }
     .charge-ring .ring-prog {
       stroke: var(--mood-core);
       stroke-linecap: round;
-      stroke-dasharray: 201.062;
-      stroke-dashoffset: 201.062;
+      stroke-dasharray: 210.487;
+      stroke-dashoffset: 210.487;
       filter: drop-shadow(0 0 5px var(--mood-color));
     }
 
     .launch-icon {
       position: relative;
       z-index: 1;
-      width: 22px;
-      height: 22px;
-      color: var(--mood-core);
-      filter: drop-shadow(0 0 8px var(--mood-color));
-      transition: transform 240ms ease;
+      width: 30px;
+      height: 30px;
+      color: var(--mood-color);
+      filter: drop-shadow(0 0 10px var(--mood-glow));
+      animation: lanternFloat 3.6s ease-in-out infinite;
+      transition: transform 280ms ease, filter 280ms ease;
       pointer-events: none;
     }
+    @keyframes lanternFloat {
+      0%, 100% { transform: translateY(1px); }
+      50% { transform: translateY(-1.8px); }
+    }
     .launch-btn.charging .launch-icon {
-      transform: scale(1.1);
+      animation: none;
+      transform: translateY(-2.5px) scale(1.1);
+      filter: drop-shadow(0 0 16px var(--mood-core));
     }
 
     .launch-label {
@@ -927,13 +1104,14 @@
     }
 
     @media (prefers-reduced-motion: reduce) {
-      .launch-btn::before { animation: none; opacity: 0.55; }
+      .launch-btn::before, .launch-icon { animation: none; opacity: 0.72; }
     }
 
     .micro-caption {
       font-size: 10px;
       letter-spacing: 0.08em;
-      color: rgba(196, 212, 240, 0.34);
+      color: rgba(210, 224, 248, 0.48);
+      text-shadow: 0 1px 8px rgba(0, 0, 0, 0.75);
       line-height: 1;
       margin-top: 2px;
     }
@@ -1230,6 +1408,132 @@
       transform-origin: center;
       transform: scaleX(0.35);
     }
+    /* Ephemeral Whisper Chat (only visible during 陪坐一会儿 — keeps sky 100% open!) */
+    .moment-chat {
+      display: none;
+      flex-direction: column;
+      gap: 7px;
+      width: 100%;
+      padding-top: 8px;
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+    }
+    .moment-chat.open { display: flex; }
+    .moment-chat-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 10.5px;
+      letter-spacing: 0.06em;
+      color: rgba(206, 220, 244, 0.5);
+    }
+    .moment-chat-close {
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      border: none;
+      background: rgba(255, 255, 255, 0.07);
+      color: rgba(226, 236, 255, 0.72);
+      font-size: 13px;
+      line-height: 1;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0;
+      cursor: pointer;
+    }
+    .moment-chat-close:hover { background: rgba(255, 255, 255, 0.14); color: #fff; }
+    .moment-msgs {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      max-height: 92px;
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
+    }
+    .moment-msg {
+      max-width: 86%;
+      padding: 5px 10px;
+      border-radius: 13px;
+      font-size: 11.5px;
+      line-height: 1.45;
+      letter-spacing: 0.03em;
+      word-break: break-word;
+    }
+    .moment-msg.me {
+      align-self: flex-end;
+      background: rgba(246, 190, 109, 0.18);
+      border: 1px solid rgba(255, 224, 166, 0.24);
+      color: #fff6e2;
+    }
+    .moment-msg.peer {
+      align-self: flex-start;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(226, 236, 255, 0.14);
+      color: rgba(240, 246, 255, 0.92);
+    }
+    .moment-msg-empty {
+      text-align: center;
+      font-size: 11px;
+      color: rgba(196, 212, 240, 0.45);
+      padding: 2px 0;
+    }
+    .moment-quick {
+      display: flex;
+      flex-wrap: nowrap;
+      overflow-x: auto;
+      gap: 5px;
+      scrollbar-width: none;
+    }
+    .moment-quick::-webkit-scrollbar { display: none; }
+    .moment-chip {
+      flex-shrink: 0;
+      height: 22px;
+      padding: 0 9px;
+      border-radius: 999px;
+      border: 1px solid rgba(226, 236, 255, 0.12);
+      background: rgba(255, 255, 255, 0.05);
+      color: rgba(224, 234, 252, 0.78);
+      font-family: inherit;
+      font-size: 10.5px;
+      cursor: pointer;
+    }
+    .moment-chip:active { transform: scale(0.94); }
+    .moment-input-row {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      width: 100%;
+    }
+    .moment-input {
+      flex: 1;
+      height: 30px;
+      padding: 0 11px;
+      border-radius: 999px;
+      border: 1px solid rgba(226, 236, 255, 0.16);
+      background: rgba(255, 255, 255, 0.06);
+      color: var(--text-main);
+      font-family: inherit;
+      font-size: 12px;
+      outline: none;
+      user-select: text;
+      -webkit-user-select: text;
+    }
+    .moment-input::placeholder { color: rgba(196, 212, 240, 0.44); }
+    .moment-input:focus { border-color: rgba(255, 224, 166, 0.44); }
+    .moment-send-btn {
+      height: 30px;
+      padding: 0 12px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 226, 174, 0.34);
+      background: rgba(246, 190, 109, 0.2);
+      color: #fff3d8;
+      font-family: inherit;
+      font-size: 11px;
+      font-weight: 500;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+    .moment-send-btn:active { transform: scale(0.94); }
 
     /* 3. Lantern Log Sheet (我的星图 · Overnight Echo Memory) */
     .log-backdrop {
@@ -1612,6 +1916,160 @@
       cursor: pointer;
     }
 
+    /* ---------- World Pulse Sheet (此刻世界 · Borderless Mood Dial & City Ribbon) ---------- */
+    .world-bar {
+      width: 100%;
+      height: 4px;
+      border-radius: 999px;
+      overflow: hidden;
+      display: flex;
+      gap: 3px;
+      background: rgba(255, 255, 255, 0.05);
+      margin-bottom: 16px;
+    }
+    .world-bar-seg {
+      height: 100%;
+      border-radius: 999px;
+      transition: width 460ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .world-mood-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 6px;
+      margin-bottom: 16px;
+    }
+    .world-mood-pill {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 12px 4px 10px;
+      border-radius: 18px;
+      background: transparent;
+      border: none;
+      color: rgba(242, 246, 255, 0.92);
+      font-family: inherit;
+      cursor: pointer;
+      transition: background-color 220ms ease, transform 160ms cubic-bezier(0.34, 1.56, 0.64, 1);
+      outline: none;
+    }
+    .world-mood-pill:hover {
+      background: radial-gradient(ellipse 80% 80% at 50% 42%, var(--w-soft, rgba(255,255,255,0.08)) 0%, transparent 78%);
+    }
+    .world-mood-pill:active { transform: scale(0.92); }
+    .world-mood-orb {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+    }
+    .world-mood-count {
+      font-variant-numeric: tabular-nums;
+      font-size: 16px;
+      font-weight: 500;
+      letter-spacing: 0.02em;
+      color: rgba(254, 252, 248, 0.96);
+    }
+    .world-mood-name {
+      font-size: 11px;
+      letter-spacing: 0.06em;
+      color: rgba(210, 224, 248, 0.66);
+    }
+    .world-realm-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 11px;
+      letter-spacing: 0.08em;
+      color: rgba(206, 220, 244, 0.56);
+      padding: 10px 2px 8px;
+      border-top: 1px solid rgba(255, 255, 255, 0.06);
+    }
+    .world-realm-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+    .world-realm-chip {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      padding: 10px 12px;
+      border-radius: 14px;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      background: rgba(255, 255, 255, 0.03);
+      color: rgba(242, 246, 255, 0.9);
+      font-family: inherit;
+      text-align: left;
+      cursor: pointer;
+      transition: border-color 220ms ease, background-color 220ms ease, transform 160ms cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+    .world-realm-chip:last-child:nth-child(odd) {
+      grid-column: span 2;
+    }
+    .world-realm-chip:hover {
+      background: rgba(255, 255, 255, 0.07);
+      border-color: rgba(255, 255, 255, 0.18);
+    }
+    .world-realm-chip:active { transform: scale(0.96); }
+    .world-realm-chip.active {
+      background: var(--r-soft, rgba(246, 190, 109, 0.12));
+      border-color: var(--r-border, rgba(246, 190, 109, 0.45));
+    }
+    .world-realm-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+    .world-realm-meta {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      min-width: 0;
+      flex: 1;
+    }
+    .world-realm-name {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 12.5px;
+      font-weight: 500;
+      letter-spacing: 0.04em;
+      color: rgba(254, 252, 248, 0.95);
+    }
+    .world-realm-here {
+      font-size: 9.5px;
+      letter-spacing: 0.04em;
+      color: rgba(255, 232, 180, 0.9);
+      padding: 0 5px;
+      border-radius: 999px;
+      background: rgba(255, 220, 150, 0.14);
+    }
+    .world-realm-sub {
+      font-variant-numeric: tabular-nums;
+      font-size: 10.5px;
+      color: rgba(206, 220, 244, 0.62);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .world-drift-btn {
+      width: 100%;
+      height: 38px;
+      border-radius: 999px;
+      border: 1px solid var(--mood-border);
+      background: linear-gradient(180deg, var(--mood-soft) 0%, rgba(16, 23, 40, 0.9) 100%);
+      color: var(--mood-core);
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 500;
+      letter-spacing: 0.08em;
+      cursor: pointer;
+    }
+    .world-drift-btn:active { transform: scale(0.97); }
+
     @media (max-width: 360px) {
       .mood-grid { gap: 6px; }
       .mood-btn { font-size: 11px; padding: 7px 2px 6px; }
@@ -1624,9 +2082,11 @@
 </head>
 <body>
   <main class="scene" id="scene">
-    <canvas class="canvas-layer" id="bgCanvas" aria-hidden="true"></canvas>
-    <div class="sky-flash" id="skyFlash" aria-hidden="true"></div>
-    <canvas class="canvas-layer" id="fgCanvas" role="img" aria-label="微光树洞三景画布：星空村庄、明月河岸与长安灯会"></canvas>
+    <div class="camera-stage" id="cameraStage">
+      <canvas class="canvas-layer" id="bgCanvas" aria-hidden="true"></canvas>
+      <div class="sky-flash" id="skyFlash" aria-hidden="true"></div>
+      <canvas class="canvas-layer" id="fgCanvas" role="img" aria-label="静空夜空画布：星空村庄与雪夜长安"></canvas>
+    </div>
     <div class="bottom-scrim" aria-hidden="true"></div>
     <div class="vignette" aria-hidden="true"></div>
     <div class="scene-veil" id="sceneVeil" aria-hidden="true"></div>
@@ -1634,20 +2094,22 @@
     <div class="hud-frame">
       <header class="top-hud" id="topHud">
         <div class="status-bar">
-          <div class="signal-pill" aria-live="polite" title="当前在线人数">
+          <button type="button" class="signal-pill" id="worldPillBtn" aria-live="polite" aria-label="查看此刻世界并切换夜空" title="点开看看此刻世界">
             <span class="signal-dot" aria-hidden="true"></span>
             <span class="signal-num" id="onlineCount">12</span>
             <span id="sceneBadge" style="display:none;">星空村庄</span>
-            <span>同在</span>
-          </div>
+            <span id="onlineWord">同在</span>
+            <span class="signal-caret" aria-hidden="true">›</span>
+          </button>
 
           <nav class="scene-tabs" id="sceneTabs" data-active="sky" role="tablist" aria-label="切换深夜场景">
             <span class="scene-thumb" aria-hidden="true"></span>
-            <button type="button" class="scene-tab" role="tab" aria-selected="true" data-scene="sky">星空</button>
-            <button type="button" class="scene-tab" role="tab" aria-selected="false" data-scene="street">长安</button>
+            <button type="button" class="scene-tab" role="tab" aria-selected="true" data-scene="sky" id="tabSky">星空</button>
+            <button type="button" class="scene-tab" role="tab" aria-selected="false" data-scene="street" id="tabStreet">长安</button>
           </nav>
 
           <div class="top-actions">
+            <button type="button" class="icon-pill" id="langToggleBtn" aria-label="Switch language" title="切换中/英文" style="width:auto;min-width:30px;padding:0 6px;font-size:10px;font-weight:600;letter-spacing:0.04em;">EN</button>
             <button type="button" class="icon-pill" id="logBtn" aria-label="我的星图" title="我的星图">
               <span class="icon-badge-dot" aria-hidden="true"></span>
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -1661,7 +2123,7 @@
                 <path d="M15.5 8.5a5 5 0 0 1 0 7" />
               </svg>
             </button>
-            <button type="button" class="icon-pill" id="demoToggleBtn" aria-expanded="false" aria-label="打开互动演示" title="互动演示">
+            <button type="button" class="icon-pill" id="demoToggleBtn" aria-expanded="false" aria-label="打开互动演示" title="互动演示" style="display:none;">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                 <path d="M12 3v3" />
                 <path d="M12 18v3" />
@@ -1702,6 +2164,14 @@
                 <span class="demo-dot" style="background:#fff2b8;box-shadow:0 0 8px #ffd26e;"></span>
                 <span id="simRadiantLabel">最亮星预览</span>
               </button>
+              <button type="button" class="demo-btn" id="simRotateBtn" title="模拟 100 人在线时的夜空轮换">
+                <span class="demo-dot" style="background:#a7c5ff;box-shadow:0 0 7px #a7c5ff;"></span>
+                <span>换一批</span>
+              </button>
+              <button type="button" class="demo-btn" id="simCrowdBtn" title="模拟 1000 人同时在线（12 盏主光分片 + 远雾微光群）">
+                <span class="demo-dot" style="background:#ffe2a6;box-shadow:0 0 8px #ffd282;"></span>
+                <span id="simCrowdLabel">千人同在</span>
+              </button>
               <button type="button" class="demo-btn" id="customBgBtn" title="可选：为当前场景替换本地绘景底图">换底图</button>
               <input type="file" id="bgFileInput" accept="image/*" hidden />
             </div>
@@ -1736,6 +2206,10 @@
             <span class="mood-orb" aria-hidden="true"></span>
             <span>放空</span>
           </button>
+          <div class="hold-prompt" id="holdPrompt" aria-live="polite">
+            <span class="hold-prompt-text" id="holdPromptText"></span>
+            <span class="hold-prompt-sub" id="holdPromptSub"></span>
+          </div>
         </div>
 
         <div class="launch-row">
@@ -1743,17 +2217,19 @@
 
           <div class="launch-stack">
             <button type="button" class="launch-btn" id="launchBtn" aria-labelledby="launchText">
-              <svg class="charge-ring" viewBox="0 0 70 70" aria-hidden="true">
-                <circle class="ring-track" cx="35" cy="35" r="32" />
-                <circle class="ring-prog" id="chargeRingProg" cx="35" cy="35" r="32" />
+              <svg class="charge-ring" viewBox="0 0 72 72" aria-hidden="true">
+                <circle class="ring-track" cx="36" cy="36" r="33.5" />
+                <circle class="ring-prog" id="chargeRingProg" cx="36" cy="36" r="33.5" />
               </svg>
               <span class="launch-shell">
                 <span class="launch-fill" id="launchFill" aria-hidden="true"></span>
                 <span class="launch-gleam" aria-hidden="true"></span>
-                <svg class="launch-icon" id="launchIcon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                  <path d="M12 3c-3.4 0-5.8 2.4-6.2 6-.3 2.6.8 6.4 2 8.2.4.6 1 1 1.8 1h4.8c.8 0 1.4-.4 1.8-1 1.2-1.8 2.3-5.6 2-8.2-.4-3.6-2.8-6-6.2-6Z" />
-                  <line x1="9.6" y1="20.4" x2="14.4" y2="20.4" />
-                  <circle cx="12" cy="12.6" r="1.5" fill="currentColor" stroke="none" />
+                <svg class="launch-icon" id="launchIcon" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+                  <path d="M10.8 22.8 Q6.4 13.6 9.6 8.2 Q16 4.8 22.4 8.2 Q25.6 13.6 21.2 22.8 Z" fill="currentColor" fill-opacity="0.9" />
+                  <path d="M13.2 22.6 Q11.4 14.4 13 8.0 M18.8 22.6 Q20.6 14.4 19 8.0" stroke="#fff7e6" stroke-opacity="0.34" stroke-width="0.9" />
+                  <ellipse cx="16" cy="22.8" rx="5.2" ry="1.35" fill="#fff5df" fill-opacity="0.45" />
+                  <ellipse cx="16" cy="19.6" rx="4.2" ry="3.6" fill="#fff8e8" fill-opacity="0.88" />
+                  <circle cx="16" cy="26.6" r="1.1" fill="#fff1d0" fill-opacity="0.72" />
                 </svg>
               </span>
             </button>
@@ -1767,12 +2243,25 @@
                 <path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z" />
               </svg>
             </button>
+            <span class="compose-label" id="composeLabel">附言</span>
           </div>
         </div>
 
-        <span class="micro-caption" id="microCaption">按住举灯蓄光 · 松手随晚风升入星海</span>
+        <span class="micro-caption" id="microCaption">长按举灯放飞 · 蓄光时可默念一句</span>
       </footer>
     </div>
+
+    <aside class="lit-choice-bar" id="litChoiceBar" aria-live="polite" aria-label="灯火已亮，选择放飞方式">
+      <div class="lit-choice-title">
+        <span class="lit-choice-dot" id="litChoiceDot" aria-hidden="true"></span>
+        <span id="litChoiceTitle">灯火已亮</span>
+      </div>
+      <div class="lit-choice-actions">
+        <button type="button" class="lit-btn primary" id="litFlyBtn">直接放飞</button>
+        <button type="button" class="lit-btn" id="litWriteBtn">写一句寄语</button>
+      </div>
+      <button type="button" class="lit-cancel-btn" id="litCancelBtn">先放下</button>
+    </aside>
 
     <aside class="note-card" id="noteCard" aria-live="polite">
       <div class="note-head">
@@ -1800,6 +2289,7 @@
           <button type="button" class="note-sit-btn" id="noteSitBtn">陪坐一会儿</button>
         </div>
       </div>
+      <div class="note-micro-tip" id="noteMicroTip" style="font-size:10px;letter-spacing:0.05em;color:rgba(210,224,248,0.52);text-align:right;margin-top:6px;">送暖光：隔空回一束光 · 陪坐：静默呼吸一会儿</div>
       <div class="note-timer-bar" aria-hidden="true"></div>
     </aside>
 
@@ -1843,8 +2333,28 @@
       </div>
       <div class="moment-actions">
         <button type="button" class="moment-btn" id="momentTapBtn">轻拍</button>
-        <button type="button" class="moment-btn primary" id="momentTwinBtn">合放双生灯</button>
+        <button type="button" class="moment-btn" id="momentChatToggleBtn">说一句</button>
+        <button type="button" class="moment-btn primary" id="momentTwinBtn">双生灯</button>
         <button type="button" class="moment-btn ghost" id="momentLeaveBtn">晚安</button>
+      </div>
+      <div class="moment-chat" id="momentChat" aria-label="临时微对话">
+        <div class="moment-chat-head">
+          <span>限时纸条 · 离开即散</span>
+          <button type="button" class="moment-chat-close" id="momentChatCloseBtn" aria-label="收起输入框">×</button>
+        </div>
+        <div class="moment-msgs" id="momentMsgs">
+          <div class="moment-msg-empty">离开后即消散 · 不留历史聊天框</div>
+        </div>
+        <div class="moment-quick" aria-label="快捷开场">
+          <button type="button" class="moment-chip" data-whisper="你那边也冷吗？">你那边也冷吗</button>
+          <button type="button" class="moment-chip" data-whisper="睡不着，在发呆。">睡不着在发呆</button>
+          <button type="button" class="moment-chip" data-whisper="一起听会儿这片夜色。">一起看夜色</button>
+          <button type="button" class="moment-chip" data-whisper="祝你明早顺心。">祝你明早顺心</button>
+        </div>
+        <div class="moment-input-row">
+          <input type="text" id="momentInput" class="moment-input" maxlength="40" placeholder="轻声说一句（40 字内）…" />
+          <button type="button" class="moment-send-btn" id="momentSendBtn">寄出</button>
+        </div>
       </div>
       <div class="moment-bar" id="momentBar" aria-hidden="true"></div>
     </aside>
@@ -1865,6 +2375,9 @@
         </div>
         <div class="log-list" id="logList"></div>
         <button type="button" class="log-install-link" id="logInstallBtn" style="display:none;">+ 把「静空」添加到主屏幕（全屏无地址栏）</button>
+        <div style="display:flex;justify-content:center;margin-top:6px;">
+          <button type="button" class="lit-cancel-btn" id="logDemoBtn">打开演示与预览工具</button>
+        </div>
       </div>
     </div>
 
@@ -1885,6 +2398,27 @@
       <button type="button" class="pwa-pill-cta" id="pwaPillCta">安装指引</button>
       <button type="button" class="pwa-pill-close" id="pwaPillClose" aria-label="暂不提醒">×</button>
     </aside>
+
+    <!-- World Pulse Sheet (此刻世界: Live Mood Weather + Recent Cities + Switch Sky) -->
+    <div class="log-backdrop" id="worldBackdrop" aria-hidden="true">
+      <div class="log-sheet" role="dialog" aria-modal="true" aria-label="此刻世界">
+        <div class="log-head">
+          <div class="log-title-wrap">
+            <span class="log-title" id="worldTotalTitle">此刻 · 12 盏微光亮着</span>
+            <span class="log-sub">本屏静留 12 盏 · 空白处横滑也可乘风换一片夜空</span>
+          </div>
+          <button type="button" class="composer-close" id="worldCloseBtn" aria-label="关闭">×</button>
+        </div>
+        <div class="world-bar" id="worldMoodBar" aria-hidden="true"></div>
+        <div class="world-mood-grid" id="worldMoodGrid"></div>
+          <div class="world-realm-head">
+          <span id="worldRealmHeadTitle">飞往另一片夜空</span>
+          <span id="worldRealmHeadSub">随星穹圆弧缓缓流转</span>
+        </div>
+        <div class="world-realm-grid" id="worldRealmGrid"></div>
+        <button type="button" class="world-drift-btn" id="worldDriftBtn">随机漫游 · 去未知夜空</button>
+      </div>
+    </div>
 
     <!-- 2-Step iOS Safari / In-App Browser Visual Guide Sheet -->
     <div class="pwa-backdrop" id="pwaBackdrop" aria-hidden="true">
@@ -1945,9 +2479,9 @@
           simRemoteLabel: "远村放灯",
           simMagicLabel: "流星同愿",
           hint: "",
-          caption: "按住举灯蓄光 · 松手随晚风升入星海",
+          caption: "长按举灯放飞 · 蓄光时可默念一句",
           enterMsg: "已来到 · 星空村庄",
-          icon: '<path d="M12 3c-3.4 0-5.8 2.4-6.2 6-.3 2.6.8 6.4 2 8.2.4.6 1 1 1.8 1h4.8c.8 0 1.4-.4 1.8-1 1.2-1.8 2.3-5.6 2-8.2-.4-3.6-2.8-6-6.2-6Z" /><line x1="9.6" y1="20.4" x2="14.4" y2="20.4" /><circle cx="12" cy="12.6" r="1.5" fill="currentColor" stroke="none" />',
+          icon: '<path d="M10.8 22.8 Q6.4 13.6 9.6 8.2 Q16 4.8 22.4 8.2 Q25.6 13.6 21.2 22.8 Z" fill="currentColor" fill-opacity="0.9" /><path d="M13.2 22.6 Q11.4 14.4 13 8.0 M18.8 22.6 Q20.6 14.4 19 8.0" stroke="#fff7e6" stroke-opacity="0.34" stroke-width="0.9" /><ellipse cx="16" cy="22.8" rx="5.2" ry="1.35" fill="#fff5df" fill-opacity="0.45" /><ellipse cx="16" cy="19.6" rx="4.2" ry="3.6" fill="#fff8e8" fill-opacity="0.88" /><circle cx="16" cy="26.6" r="1.1" fill="#fff1d0" fill-opacity="0.72" />',
         },
         river: {
           badge: "明月河岸",
@@ -1967,9 +2501,9 @@
           simRemoteLabel: "远处升灯",
           simMagicLabel: "火树银花",
           hint: "",
-          caption: "按住蓄光自雪桥放飞天灯 · 随初雪升入蓝天",
+          caption: "长按雪桥举灯 · 蓄光时可默念一句",
           enterMsg: "已来到 · 雪夜长安",
-          icon: '<path d="M12 2v3" /><path d="M8.5 5h7l2 4.5v5L15.5 18h-7L6.5 14.5v-5Z" /><line x1="9" y1="18" x2="9" y2="21.2" /><line x1="15" y1="18" x2="15" y2="21.2" />',
+          icon: '<path d="M11.6 22.2 Q7.2 14.2 10.2 8.6 Q16 5.2 21.8 8.6 Q24.8 14.2 20.4 22.2 Z" fill="currentColor" fill-opacity="0.92" /><path d="M13.5 22 Q12 14.4 13.4 8.2 M18.5 22 Q20 14.4 18.6 8.2" stroke="#fff7e6" stroke-opacity="0.34" stroke-width="0.9" /><ellipse cx="16" cy="19.2" rx="4.0" ry="3.5" fill="#fff9ea" fill-opacity="0.9" /><path d="M16 22.4 L16 26.8" stroke="#ffe4aa" stroke-width="1.2" stroke-linecap="round" /><circle cx="16" cy="27.6" r="1.05" fill="#fff1cf" fill-opacity="0.82" />',
         },
       };
 
@@ -1994,6 +2528,14 @@
 
       const sceneBadgeEl = document.getElementById("sceneBadge");
       const onlineCountEl = document.getElementById("onlineCount");
+      const worldPillBtn = document.getElementById("worldPillBtn");
+      const worldBackdropEl = document.getElementById("worldBackdrop");
+      const worldCloseBtn = document.getElementById("worldCloseBtn");
+      const worldTotalTitleEl = document.getElementById("worldTotalTitle");
+      const worldMoodBarEl = document.getElementById("worldMoodBar");
+      const worldMoodGridEl = document.getElementById("worldMoodGrid");
+      const worldRealmGridEl = document.getElementById("worldRealmGrid");
+      const worldDriftBtn = document.getElementById("worldDriftBtn");
       const soundBtn = document.getElementById("soundBtn");
       const soundIconEl = document.getElementById("soundIcon");
       const logBtn = document.getElementById("logBtn");
@@ -2010,6 +2552,9 @@
       const simMagicLabel = document.getElementById("simMagicLabel");
       const simRadiantBtn = document.getElementById("simRadiantBtn");
       const simRadiantLabel = document.getElementById("simRadiantLabel");
+      const simRotateBtn = document.getElementById("simRotateBtn");
+      const simCrowdBtn = document.getElementById("simCrowdBtn");
+      const simCrowdLabel = document.getElementById("simCrowdLabel");
       const customBgBtn = document.getElementById("customBgBtn");
       const bgFileInput = document.getElementById("bgFileInput");
 
@@ -2021,8 +2566,15 @@
       const momentTextEl = document.getElementById("momentText");
       const momentBarEl = document.getElementById("momentBar");
       const momentTapBtn = document.getElementById("momentTapBtn");
+      const momentChatToggleBtn = document.getElementById("momentChatToggleBtn");
       const momentTwinBtn = document.getElementById("momentTwinBtn");
       const momentLeaveBtn = document.getElementById("momentLeaveBtn");
+      const momentChatEl = document.getElementById("momentChat");
+      const momentChatCloseBtn = document.getElementById("momentChatCloseBtn");
+      const momentMsgsEl = document.getElementById("momentMsgs");
+      const momentInputEl = document.getElementById("momentInput");
+      const momentSendBtn = document.getElementById("momentSendBtn");
+      const momentChips = Array.from(document.querySelectorAll(".moment-chip"));
       const noteSitBtn = document.getElementById("noteSitBtn");
       const logBackdropEl = document.getElementById("logBackdrop");
       const logCloseBtn = document.getElementById("logCloseBtn");
@@ -2039,6 +2591,15 @@
       const whisperEl = document.getElementById("whisper");
       const whisperTextEl = document.getElementById("whisperText");
       const microCaptionEl = document.getElementById("microCaption");
+      const bottomDockEl = document.querySelector(".bottom-dock");
+      const holdPromptTextEl = document.getElementById("holdPromptText");
+      const holdPromptSubEl = document.getElementById("holdPromptSub");
+      const cameraStageEl = document.getElementById("cameraStage");
+      const litChoiceBarEl = document.getElementById("litChoiceBar");
+      const litChoiceTitleEl = document.getElementById("litChoiceTitle");
+      const litFlyBtn = document.getElementById("litFlyBtn");
+      const litWriteBtn = document.getElementById("litWriteBtn");
+      const litCancelBtn = document.getElementById("litCancelBtn");
 
       const sceneTabsWrapEl = document.getElementById("sceneTabs");
       const sceneTabs = Array.from(document.querySelectorAll(".scene-tab"));
@@ -2047,7 +2608,7 @@
       const launchBtn = document.getElementById("launchBtn");
       const launchFillEl = document.getElementById("launchFill");
       const chargeRingProgEl = document.getElementById("chargeRingProg");
-      const RING_CIRC = 201.062;
+      const RING_CIRC = 210.487;
       const launchIconEl = document.getElementById("launchIcon");
       const launchTextEl = document.getElementById("launchText");
 
@@ -2082,6 +2643,258 @@
       let audioCtx = null;
       let soundEnabled = true;
 
+      /* Procedural Cinema-Grade Dual-Scene Ambient Soundscape (Stereo Hall Reverb + Felt Piano / Guzheng & Xiao) */
+      let ambientMaster = null;
+      let ambientDry = null;
+      let ambientReverb = null;
+      let ambientWindFilter = null;
+      let ambientWindGain = null;
+      let ambientTimer = null;
+      let ambientStarted = false;
+      let ambientStep = 0;
+      let currentBarIdx = 0;
+      let sfxBus = null;
+      let sfxLP = null;
+      let duckTimer = null;
+
+      // Emotional cinematic chord progressions (instead of dry random beeps!)
+      const SKY_PROG = [
+        { pad: [174.61, 220.0, 261.63, 329.63], melody: [329.63, 392.0, 440.0, 523.25, 440.0, 392.0] }, // Fmaj7
+        { pad: [130.81, 196.0, 246.94, 329.63], melody: [392.0, 493.88, 523.25, 493.88, 392.0, 329.63] }, // Cmaj7
+        { pad: [146.83, 220.0, 261.63, 329.63], melody: [349.23, 440.0, 523.25, 440.0, 329.63, 293.66] }, // Dm7/9
+        { pad: [116.54, 174.61, 220.0, 293.66], melody: [349.23, 440.0, 587.33, 440.0, 392.0, 349.23] }, // Bbmaj7
+      ];
+      // Tang snowy-night D major pentatonic (宫商角徵羽: D E F# A B)
+      const TANG_PROG = [
+        { drone: [146.83, 220.0, 293.66], xiao: 440.0, arp: [293.66, 369.99, 440.0, 587.33, 493.88, 440.0] },
+        { drone: [123.47, 185.0, 246.94], xiao: 369.99, arp: [246.94, 329.63, 369.99, 493.88, 440.0, 369.99] },
+        { drone: [196.0, 246.94, 293.66], xiao: 493.88, arp: [293.66, 329.63, 392.0, 493.88, 587.33, 440.0] },
+        { drone: [164.81, 220.0, 329.63], xiao: 329.63, arp: [220.0, 293.66, 329.63, 440.0, 369.99, 293.66] },
+      ];
+
+      function createHallReverbBuffer(ctx, duration = 3.4, decay = 2.6) {
+        const len = Math.floor(ctx.sampleRate * duration);
+        const buf = ctx.createBuffer(2, len, ctx.sampleRate);
+        for (let ch = 0; ch < 2; ch++) {
+          const data = buf.getChannelData(ch);
+          let lp = 0;
+          for (let i = 0; i < len; i++) {
+            const t = i / len;
+            // Silky smoothed noise impulse with soft pre-swell and lush exponential tail
+            const white = Math.random() * 2 - 1;
+            lp = lp * 0.62 + white * 0.38;
+            const env = Math.min(1, i / (ctx.sampleRate * 0.035)) * Math.pow(1 - t, decay);
+            data[i] = lp * env * 0.85;
+          }
+        }
+        return buf;
+      }
+
+      function routeAmbient(ctx, node, panVal = 0) {
+        if (ctx.createStereoPanner) {
+          const p = ctx.createStereoPanner();
+          p.pan.value = panVal;
+          node.connect(p);
+          if (ambientDry) p.connect(ambientDry);
+          if (ambientReverb) p.connect(ambientReverb);
+        } else {
+          if (ambientDry) node.connect(ambientDry);
+          if (ambientReverb) node.connect(ambientReverb);
+        }
+      }
+
+      function playLushPad(ctx, freqs, dur, vol) {
+        if (!ambientMaster || !soundEnabled || isHidden) return;
+        const now = ctx.currentTime;
+        freqs.forEach((f, idx) => {
+          // Slight dual-detune creates authentic lush orchestral warmth
+          [-5, 5].forEach((cents, sIdx) => {
+            const osc = ctx.createOscillator();
+            const lp = ctx.createBiquadFilter();
+            const g = ctx.createGain();
+            osc.type = idx === 0 ? "sine" : "triangle";
+            osc.frequency.setValueAtTime(f, now);
+            osc.detune.setValueAtTime(cents, now);
+            lp.type = "lowpass";
+            lp.frequency.setValueAtTime(currentScene === "street" ? 460 : 520, now);
+            const peak = (vol * 0.5) / Math.max(1, freqs.length * (idx === 0 ? 0.65 : 1.15));
+            g.gain.setValueAtTime(0.0001, now);
+            g.gain.linearRampToValueAtTime(peak, now + Math.min(2.8, dur * 0.36));
+            g.gain.setValueAtTime(peak * 0.88, now + dur * 0.68);
+            g.gain.exponentialRampToValueAtTime(0.0001, now + dur);
+            osc.connect(lp); lp.connect(g);
+            routeAmbient(ctx, g, (sIdx === 0 ? -0.35 : 0.35) + (idx - 1.5) * 0.12);
+            osc.start(now); osc.stop(now + dur + 0.25);
+          });
+        });
+      }
+
+      function playFeltNote(ctx, freq, isTang, panVal = 0) {
+        if (!ambientMaster || !soundEnabled || isHidden) return;
+        const now = ctx.currentTime;
+        const osc = ctx.createOscillator();
+        const over = ctx.createOscillator();
+        const og = ctx.createGain();
+        const lp = ctx.createBiquadFilter();
+        const g = ctx.createGain();
+        osc.type = isTang ? "triangle" : "sine";
+        over.type = "sine";
+        osc.frequency.setValueAtTime(freq, now);
+        over.frequency.setValueAtTime(freq * (isTang ? 2.0 : 2.0), now);
+        og.gain.setValueAtTime(isTang ? 0.28 : 0.18, now);
+        lp.type = "lowpass";
+        lp.frequency.setValueAtTime(isTang ? 1850 : 1400, now);
+        lp.frequency.exponentialRampToValueAtTime(isTang ? 420 : 320, now + (isTang ? 2.8 : 2.4));
+        const dur = isTang ? 4.0 : 3.4;
+        g.gain.setValueAtTime(0.0001, now);
+        g.gain.linearRampToValueAtTime(isTang ? 0.052 : 0.044, now + (isTang ? 0.014 : 0.032));
+        g.gain.exponentialRampToValueAtTime(0.0001, now + dur);
+        osc.connect(lp); over.connect(og); og.connect(lp); lp.connect(g);
+        routeAmbient(ctx, g, panVal);
+        osc.start(now); over.start(now);
+        osc.stop(now + dur + 0.2); over.stop(now + dur + 0.2);
+      }
+
+      function playXiaoBreath(ctx, freq, dur = 5.4) {
+        if (!ambientMaster || !soundEnabled || isHidden) return;
+        const now = ctx.currentTime;
+        const osc = ctx.createOscillator();
+        const lfo = ctx.createOscillator();
+        const lfoGain = ctx.createGain();
+        const lp = ctx.createBiquadFilter();
+        const g = ctx.createGain();
+        osc.type = "sine";
+        osc.frequency.setValueAtTime(freq * 0.992, now);
+        osc.frequency.exponentialRampToValueAtTime(freq, now + 0.35);
+        lfo.frequency.setValueAtTime(4.2, now);
+        lfoGain.gain.setValueAtTime(1.8, now);
+        lfo.connect(lfoGain); lfoGain.connect(osc.frequency);
+        lp.type = "lowpass";
+        lp.frequency.setValueAtTime(760, now);
+        g.gain.setValueAtTime(0.0001, now);
+        g.gain.linearRampToValueAtTime(0.026, now + 1.4);
+        g.gain.exponentialRampToValueAtTime(0.0001, now + dur);
+        osc.connect(lp); lp.connect(g);
+        routeAmbient(ctx, g, -0.18);
+        osc.start(now); lfo.start(now);
+        osc.stop(now + dur + 0.2); lfo.stop(now + dur + 0.2);
+      }
+
+      function scheduleAmbientTick() {
+        clearTimeout(ambientTimer);
+        ambientTimer = null;
+        if (!soundEnabled || isHidden || !audioCtx || !ambientStarted) return;
+        const isTang = currentScene === "street";
+        if (ambientWindFilter && ambientWindGain) {
+          const now = audioCtx.currentTime;
+          ambientWindFilter.frequency.setTargetAtTime(isTang ? 300 : 390, now, 1.4);
+          ambientWindGain.gain.setTargetAtTime(isTang ? 0.014 : 0.02, now, 1.4);
+        }
+        const barIdx = Math.floor(ambientStep / 6) % 4;
+        currentBarIdx = barIdx;
+        const noteIdx = ambientStep % 6;
+
+        if (isTang) {
+          const bar = TANG_PROG[barIdx];
+          if (noteIdx === 0) playLushPad(audioCtx, bar.drone, 10.5, 0.056);
+          if (noteIdx === 2 && Math.random() < 0.78) playXiaoBreath(audioCtx, bar.xiao, 5.2);
+          const f = bar.arp[noteIdx];
+          playFeltNote(audioCtx, f, true, (noteIdx - 2.5) * 0.16);
+          if (noteIdx === 3 && Math.random() < 0.55) {
+            setTimeout(() => {
+              if (soundEnabled && !isHidden && audioCtx) playFeltNote(audioCtx, f * 1.5, true, 0.35);
+            }, 420);
+          }
+        } else {
+          const bar = SKY_PROG[barIdx];
+          if (noteIdx === 0) playLushPad(audioCtx, bar.pad, 10.4, 0.062);
+          const f = bar.melody[noteIdx];
+          playFeltNote(audioCtx, f, false, (noteIdx - 2.5) * 0.18);
+          if ((noteIdx === 2 || noteIdx === 4) && Math.random() < 0.58) {
+            setTimeout(() => {
+              if (soundEnabled && !isHidden && audioCtx) playFeltNote(audioCtx, bar.pad[3], false, -0.32);
+            }, 560);
+          }
+        }
+
+        ambientStep += 1;
+        const gap = isTang ? (noteIdx === 5 ? 2400 : 1480 + Math.random() * 480) : (noteIdx === 5 ? 2300 : 1420 + Math.random() * 440);
+        ambientTimer = setTimeout(scheduleAmbientTick, gap);
+      }
+
+      function startAmbientMusic() {
+        if (!soundEnabled || !audioCtx || isHidden) return;
+        if (!ambientStarted) {
+          ambientStarted = true;
+          ambientMaster = audioCtx.createGain();
+          ambientMaster.gain.setValueAtTime(0.0001, audioCtx.currentTime);
+          ambientMaster.connect(audioCtx.destination);
+
+          ambientDry = audioCtx.createGain();
+          ambientDry.gain.value = 0.56;
+          ambientDry.connect(ambientMaster);
+
+          const reverbSend = audioCtx.createGain();
+          reverbSend.gain.value = 0.78;
+          ambientReverb = audioCtx.createConvolver();
+          ambientReverb.buffer = createHallReverbBuffer(audioCtx, 3.4, 2.5);
+          ambientReverb.connect(reverbSend);
+          reverbSend.connect(ambientMaster);
+
+          // Dedicated SFX bus routed through a warm low-pass filter into the SAME hall reverb
+          // (keeps lantern chimes & breezes seamlessly blended inside the music instead of harsh dry beeps)
+          sfxBus = audioCtx.createGain();
+          sfxBus.gain.value = 0.85;
+          sfxLP = audioCtx.createBiquadFilter();
+          sfxLP.type = "lowpass";
+          sfxLP.frequency.value = 1480;
+          const sfxDry = audioCtx.createGain();
+          sfxDry.gain.value = 0.34;
+          const sfxWet = audioCtx.createGain();
+          sfxWet.gain.value = 0.72;
+          sfxBus.connect(sfxLP);
+          sfxLP.connect(sfxDry);
+          sfxLP.connect(sfxWet);
+          sfxDry.connect(audioCtx.destination);
+          sfxWet.connect(ambientReverb);
+
+          // Soft looping winter wind / snow hush noise bed
+          const bufLen = audioCtx.sampleRate * 3;
+          const noiseBuf = audioCtx.createBuffer(1, bufLen, audioCtx.sampleRate);
+          const data = noiseBuf.getChannelData(0);
+          let b0 = 0;
+          for (let i = 0; i < bufLen; i++) {
+            const white = Math.random() * 2 - 1;
+            b0 = 0.965 * b0 + white * 0.035;
+            data[i] = b0 * 2.8;
+          }
+          const src = audioCtx.createBufferSource();
+          src.buffer = noiseBuf;
+          src.loop = true;
+          ambientWindFilter = audioCtx.createBiquadFilter();
+          ambientWindFilter.type = "lowpass";
+          ambientWindFilter.frequency.value = currentScene === "street" ? 300 : 390;
+          ambientWindGain = audioCtx.createGain();
+          ambientWindGain.gain.value = currentScene === "street" ? 0.014 : 0.02;
+          src.connect(ambientWindFilter);
+          ambientWindFilter.connect(ambientWindGain);
+          ambientWindGain.connect(ambientMaster);
+          src.start();
+        }
+        ambientMaster.gain.cancelScheduledValues(audioCtx.currentTime);
+        ambientMaster.gain.setTargetAtTime(1.0, audioCtx.currentTime, 0.9);
+        scheduleAmbientTick();
+      }
+
+      function pauseAmbientMusic() {
+        clearTimeout(ambientTimer);
+        ambientTimer = null;
+        if (ambientMaster && audioCtx) {
+          ambientMaster.gain.cancelScheduledValues(audioCtx.currentTime);
+          ambientMaster.gain.setTargetAtTime(0.0001, audioCtx.currentTime, 0.35);
+        }
+      }
+
       function ensureAudio() {
         if (!soundEnabled) return null;
         try {
@@ -2091,98 +2904,155 @@
             audioCtx = new Ctx();
           }
           if (audioCtx.state === "suspended") audioCtx.resume();
+          if (!ambientStarted || !ambientTimer) startAmbientMusic();
           return audioCtx;
         } catch {
           return null;
         }
       }
 
-      function playTone(freq, { type = "sine", dur = 1.4, gain = 0.06, delay = 0, slideTo = null } = {}) {
+      function duckAmbient(level = 0.72, holdSec = 1.8) {
+        if (!ambientMaster || !audioCtx || !soundEnabled) return;
+        const now = audioCtx.currentTime;
+        ambientMaster.gain.cancelScheduledValues(now);
+        ambientMaster.gain.setTargetAtTime(level, now, 0.14);
+        clearTimeout(duckTimer);
+        duckTimer = setTimeout(() => {
+          if (ambientMaster && audioCtx && soundEnabled && !isHidden) {
+            ambientMaster.gain.cancelScheduledValues(audioCtx.currentTime);
+            ambientMaster.gain.setTargetAtTime(1.0, audioCtx.currentTime, 0.72);
+          }
+        }, holdSec * 1000);
+      }
+
+      // Always pick SFX pitches strictly IN KEY with the currently playing BGM chord!
+      function pickHarmonicPair(moodKey) {
+        const moodOffset = { amber: 0, indigo: 1, peach: 2, teal: 3 }[moodKey] ?? 0;
+        if (currentScene === "street") {
+          const bar = TANG_PROG[currentBarIdx % TANG_PROG.length];
+          const root = bar.arp[moodOffset % bar.arp.length];
+          const fifth = bar.arp[(moodOffset + 2) % bar.arp.length];
+          return { root, fifth };
+        }
+        const bar = SKY_PROG[currentBarIdx % SKY_PROG.length];
+        const root = bar.pad[moodOffset % bar.pad.length] * (moodOffset === 0 ? 2 : 1.0);
+        const top = bar.pad[(moodOffset + 2) % bar.pad.length] * 2;
+        return { root, fifth: top };
+      }
+
+      function routeSfx(ctx, node, panVal = 0) {
+        if (sfxBus) {
+          if (ctx.createStereoPanner) {
+            const p = ctx.createStereoPanner();
+            p.pan.value = panVal;
+            node.connect(p);
+            p.connect(sfxBus);
+          } else {
+            node.connect(sfxBus);
+          }
+        } else {
+          node.connect(ctx.destination);
+        }
+      }
+
+      function playTone(freq, { type = "sine", dur = 1.4, gain = 0.05, delay = 0, slideTo = null, attack = 0.038, cutoff = 1350, pan = 0 } = {}) {
         const ctx = ensureAudio();
         if (!ctx) return;
         const now = ctx.currentTime + delay;
         const osc = ctx.createOscillator();
+        const lp = ctx.createBiquadFilter();
         const g = ctx.createGain();
-        osc.type = type;
+        // Replace edgy raw triangle with softer sine/warm-filtered tone blended into hall reverb
+        osc.type = type === "triangle" ? "sine" : type;
         osc.frequency.setValueAtTime(freq, now);
         if (slideTo) osc.frequency.exponentialRampToValueAtTime(slideTo, now + dur * 0.72);
+        lp.type = "lowpass";
+        lp.frequency.setValueAtTime(cutoff, now);
+        lp.frequency.exponentialRampToValueAtTime(Math.max(280, cutoff * 0.36), now + dur);
+        const safeGain = gain * 0.62;
         g.gain.setValueAtTime(0.0001, now);
-        g.gain.linearRampToValueAtTime(gain, now + 0.025);
+        g.gain.linearRampToValueAtTime(safeGain, now + attack);
         g.gain.exponentialRampToValueAtTime(0.0001, now + dur);
-        osc.connect(g);
-        g.connect(ctx.destination);
+        osc.connect(lp);
+        lp.connect(g);
+        routeSfx(ctx, g, pan);
         osc.start(now);
-        osc.stop(now + dur + 0.05);
+        osc.stop(now + dur + 0.08);
       }
 
       function playWhoosh(power = 0.6) {
         const ctx = ensureAudio();
         if (!ctx) return;
-        const dur = 0.8 + power * 0.3;
+        const dur = 0.95 + power * 0.35;
         const len = Math.floor(ctx.sampleRate * dur);
         const buf = ctx.createBuffer(1, len, ctx.sampleRate);
         const data = buf.getChannelData(0);
-        for (let i = 0; i < len; i++) data[i] = (Math.random() * 2 - 1) * 0.24;
+        // Silky smoothed brown-ish breeze (no harsh white-noise hiss!)
+        let b0 = 0;
+        for (let i = 0; i < len; i++) {
+          const w = Math.random() * 2 - 1;
+          b0 = 0.94 * b0 + w * 0.06;
+          data[i] = b0 * 2.1;
+        }
         const src = ctx.createBufferSource();
         src.buffer = buf;
         const filter = ctx.createBiquadFilter();
         filter.type = "bandpass";
-        filter.Q.value = 1.8;
+        filter.Q.value = 0.85;
         const now = ctx.currentTime;
-        filter.frequency.setValueAtTime(190, now);
-        filter.frequency.exponentialRampToValueAtTime(620 + power * 240, now + dur * 0.7);
+        filter.frequency.setValueAtTime(140, now);
+        filter.frequency.exponentialRampToValueAtTime(340 + power * 110, now + dur * 0.72);
         const g = ctx.createGain();
         g.gain.setValueAtTime(0.0001, now);
-        g.gain.linearRampToValueAtTime(0.042 + power * 0.024, now + dur * 0.25);
+        g.gain.linearRampToValueAtTime(0.016 + power * 0.010, now + dur * 0.34);
         g.gain.exponentialRampToValueAtTime(0.0001, now + dur);
         src.connect(filter);
         filter.connect(g);
-        g.connect(ctx.destination);
+        routeSfx(ctx, g, 0);
         src.start(now);
       }
 
       function playLaunchSound(moodKey, charged = 0) {
-        const m = MOODS[moodKey] || MOODS.amber;
+        const { root, fifth } = pickHarmonicPair(moodKey);
+        duckAmbient(0.72, 1.75);
         if (currentScene === "river") {
-          playTone(m.freq * 0.85, { type: "sine", dur: 0.9, gain: 0.058, slideTo: m.freq * 1.15 });
-          playTone(m.fifth, { type: "sine", dur: 1.7, gain: 0.04, delay: 0.1 });
+          playTone(root, { dur: 1.5, gain: 0.042, attack: 0.055, cutoff: 980 });
+          playTone(fifth, { dur: 2.1, gain: 0.026, delay: 0.14, attack: 0.06, cutoff: 1120 });
         } else if (currentScene === "street") {
-          playWhoosh(charged * 0.75);
-          playTone(m.freq, { type: "triangle", dur: 1.3, gain: 0.064 });
-          playTone(m.fifth, { type: "triangle", dur: 1.45, gain: 0.048, delay: 0.09 });
+          playWhoosh(charged * 0.55);
+          playTone(root, { dur: 1.9, gain: 0.044, attack: 0.048, cutoff: 1100, pan: -0.08 });
+          playTone(fifth, { dur: 2.2, gain: 0.028, delay: 0.14, attack: 0.065, cutoff: 1200, pan: 0.12 });
         } else {
-          playWhoosh(charged);
-          playTone(m.freq, { type: "triangle", dur: 1.35, gain: 0.048, slideTo: m.freq * 1.12 });
+          playWhoosh(charged * 0.65);
+          playTone(root, { dur: 1.95, gain: 0.040, attack: 0.06, cutoff: 980, pan: -0.06 });
+          playTone(fifth, { dur: 2.4, gain: 0.024, delay: 0.16, attack: 0.08, cutoff: 1150, pan: 0.1 });
         }
       }
 
       function playNodeSound(moodKey) {
-        const m = MOODS[moodKey] || MOODS.amber;
+        const { root, fifth } = pickHarmonicPair(moodKey);
         if (currentScene === "river") {
-          playTone(m.fifth * 0.76, { type: "sine", dur: 0.7, gain: 0.058, slideTo: m.fifth * 1.08 });
+          playTone(fifth, { dur: 1.2, gain: 0.036, attack: 0.04, cutoff: 1080 });
         } else if (currentScene === "street") {
-          const f = m.fifth * rand(0.98, 1.02);
-          playTone(f, { type: "triangle", dur: 1.0, gain: 0.06 });
-          playTone(f * 2, { type: "sine", dur: 0.48, gain: 0.02 });
+          playTone(fifth, { dur: 1.65, gain: 0.038, attack: 0.035, cutoff: 1250 });
         } else {
-          playTone(m.fifth, { type: "sine", dur: 2.0, gain: 0.062 });
-          playTone(m.fifth * 2, { type: "sine", dur: 1.2, gain: 0.02, delay: 0.03 });
+          playTone(fifth, { dur: 2.2, gain: 0.040, attack: 0.045, cutoff: 1220 });
+          playTone(root, { dur: 2.4, gain: 0.020, delay: 0.08, attack: 0.06, cutoff: 950 });
         }
       }
 
       function playEchoCatchSound(moodKey) {
-        const m = MOODS[moodKey] || MOODS.amber;
-        playTone(m.freq * 0.5, { type: "sine", dur: 0.55, gain: 0.08 });
-        playTone(m.freq, { type: "sine", dur: 1.9, gain: 0.075, delay: 0.04 });
-        playTone(m.fifth, { type: "sine", dur: 2.3, gain: 0.078, delay: 0.14 });
-        playTone(m.freq * 2, { type: "sine", dur: 1.7, gain: 0.028, delay: 0.24 });
+        const { root, fifth } = pickHarmonicPair(moodKey);
+        duckAmbient(0.76, 1.5);
+        playTone(root * 0.5, { dur: 1.1, gain: 0.052, attack: 0.04, cutoff: 680 });
+        playTone(root, { dur: 2.0, gain: 0.048, delay: 0.06, attack: 0.05, cutoff: 1080 });
+        playTone(fifth, { dur: 2.4, gain: 0.044, delay: 0.18, attack: 0.06, cutoff: 1260 });
       }
 
       function playWaveSound(moodKey) {
-        const m = MOODS[moodKey] || MOODS.amber;
-        playTone(m.freq, { type: "sine", dur: 2.0, gain: 0.05 });
-        playTone(m.fifth, { type: "sine", dur: 2.1, gain: 0.046, delay: 0.11 });
-        playTone(m.freq * 2, { type: "sine", dur: 2.2, gain: 0.038, delay: 0.23 });
+        const { root, fifth } = pickHarmonicPair(moodKey);
+        playTone(root, { dur: 2.1, gain: 0.034, attack: 0.05, cutoff: 1050 });
+        playTone(fifth, { dur: 2.3, gain: 0.030, delay: 0.14, attack: 0.06, cutoff: 1200 });
       }
 
       function vibrate(pattern) {
@@ -2356,7 +3226,7 @@
         // Chang'an Lantern Festival (pin accurately to painted bridge crest when loaded!)
         if (!customBgs.street && builtinStreetReady) {
           const pBase = mapBgCoverPoint(builtinStreetBg, 0.38, 0.61);
-          const pBridge = mapBgCoverPoint(builtinStreetBg, 0.54, 0.680);
+          const pBridge = mapBgCoverPoint(builtinStreetBg, 0.54, 0.688);
           layout.pagodaBaseY = pBase.y;
           layout.bridgeY = pBridge.y + 8 * sc;
           layout.bridgePersonX = pBridge.x;
@@ -2380,7 +3250,97 @@
         cottagePulse: 0,
       };
 
-      const chargeState = { active: false, pointerId: null, startedAt: 0, progress: 0, gatherAcc: 0 };
+      const chargeState = { active: false, pointerId: null, startedAt: 0, progress: 0, gatherAcc: 0, ready: false, stage: 0, promptIdx: 0 };
+      let litAwaitingChoice = false;
+      let litComposerPending = false;
+      const cameraState = {
+        mode: "idle", // "idle" | "lighting" | "lit" | "follow" | "pullback"
+        zoom: 1,
+        tx: 0, ty: 0,
+        lantern: null,
+        pullTime: 0,
+      };
+      function computeClampedPose(fx, fy, sx, sy, z) {
+        return {
+          tx: clamp(sx - fx * z, width * (1 - z), 0),
+          ty: clamp(sy - fy * z, height * (1 - z), 0),
+          z,
+        };
+      }
+      function applyCameraStage() {
+        if (!cameraStageEl) return;
+        const z = cameraState.zoom;
+        if (z <= 1.001 || prefersReducedMotion) {
+          cameraStageEl.style.transform = "translate3d(0,0,0) scale(1)";
+          return;
+        }
+        cameraStageEl.style.transform = `translate3d(${cameraState.tx.toFixed(2)}px, ${cameraState.ty.toFixed(2)}px, 0) scale(${z.toFixed(4)})`;
+      }
+      function enterLitChoice() {
+        litAwaitingChoice = true;
+        chargeState.active = false;
+        chargeState.ready = true;
+        cameraState.mode = "lit";
+        person.lanternHeld = 1;
+        person.targetArm = 1.0;
+        person.targetHead = 0.85;
+        person.localLight = 1.15;
+        launchBtn.classList.remove("charging");
+        launchBtn.classList.add("charge-ready");
+        if (bottomDockEl) {
+          bottomDockEl.classList.remove("is-charging");
+          bottomDockEl.classList.add("is-lit-choice");
+        }
+        if (litChoiceTitleEl) {
+          litChoiceTitleEl.textContent = isEn()
+            ? (currentScene === "street" ? "The lantern on the bridge is lit" : "Your lantern is lit")
+            : (currentScene === "street" ? "雪桥上的灯，点亮了" : "手中的灯，点亮了");
+        }
+        if (litChoiceBarEl) litChoiceBarEl.classList.add("show");
+        const { root, fifth } = pickHarmonicPair(currentMood);
+        playTone(root, { dur: 1.9, gain: 0.032, attack: 0.06, cutoff: 980 });
+        playTone(fifth, { dur: 2.3, gain: 0.026, delay: 0.14, attack: 0.06, cutoff: 1180 });
+        vibrate([12, 52, 20]);
+      }
+      function exitLitChoice({ resetCamera = true } = {}) {
+        litAwaitingChoice = false;
+        litComposerPending = false;
+        if (litChoiceBarEl) litChoiceBarEl.classList.remove("show");
+        if (bottomDockEl) bottomDockEl.classList.remove("is-lit-choice", "is-charging");
+        launchBtn.classList.remove("charging", "charge-ready");
+        launchFillEl.style.opacity = "0";
+        launchFillEl.style.transform = "scale(0.18)";
+        if (chargeRingProgEl) chargeRingProgEl.style.strokeDashoffset = String(RING_CIRC);
+        launchTextEl.textContent = isEn() ? "Hold to Light" : SCENES[currentScene].launchText;
+        chargeState.progress = 0;
+        chargeState.ready = false;
+        chargeState.stage = 0;
+        if (resetCamera && cameraState.mode !== "follow") {
+          cameraState.mode = "pullback";
+          cameraState.lantern = null;
+        }
+      }
+      function launchFromLit({ note = "" } = {}) {
+        exitLitChoice({ resetCamera: false });
+        launchBtn.classList.remove("released");
+        void launchBtn.offsetWidth;
+        launchBtn.classList.add("released");
+        const launched = releaseLight({ note, moodKey: currentMood, charged: 1.0, isRemote: false });
+        if (launched && !prefersReducedMotion) {
+          cameraState.mode = "follow";
+          cameraState.lantern = launched;
+        } else {
+          cameraState.mode = "idle";
+          cameraState.lantern = null;
+        }
+      }
+      const HOLD_PROMPTS = [
+        "心里有想说的话吗？",
+        "留一句给今晚的自己",
+        "想对远方的人说什么？",
+        "把今晚的疲惫交给晚风",
+        "也可以什么都不说，只寄出一盏光",
+      ];
       const skyPointer = { active: false, id: null, startX: 0, startY: 0, lastX: 0, lastY: 0, longPressed: false, timer: null };
 
       // Shared VFX arrays
@@ -2399,23 +3359,54 @@
       const snowflakes = [];
       let willowLeafAcc = 0;
 
-      // Global anonymous cities with real UTC offsets (used for live local HH:MM co-presence labels)
-      const PEER_CITIES = [
-        { name: "东京", offset: 9 },
-        { name: "京都", offset: 9 },
-        { name: "首尔", offset: 9 },
-        { name: "台北", offset: 8 },
-        { name: "北京", offset: 8 },
-        { name: "上海", offset: 8 },
-        { name: "新加坡", offset: 8 },
-        { name: "曼谷", offset: 7 },
-        { name: "柏林", offset: 1 },
-        { name: "巴黎", offset: 1 },
-        { name: "伦敦", offset: 0 },
-        { name: "里斯本", offset: 0 },
-        { name: "雷克雅未克", offset: 0 },
-        { name: "温哥华", offset: -8 },
+      // Named geographic starry-sky realms with real UTC offsets (clear destinations + live local clocks)
+      const SKY_REALMS = [
+        {
+          id: "east_asia", name: "东亚冬夜", shortCities: "东京 · 首尔 · 北京", regionLights: 108,
+          color: "#f6be6d", soft: "rgba(246,190,109,0.14)", border: "rgba(246,190,109,0.48)", share: 0.36,
+          cities: [
+            { name: "东京", offset: 9 }, { name: "京都", offset: 9 }, { name: "首尔", offset: 9 },
+            { name: "台北", offset: 8 }, { name: "北京", offset: 8 }, { name: "上海", offset: 8 },
+          ],
+        },
+        {
+          id: "sea", name: "南洋暖风", shortCities: "新加坡 · 曼谷 · 巴厘岛", regionLights: 64,
+          color: "#6fd8c6", soft: "rgba(111,216,198,0.13)", border: "rgba(111,216,198,0.46)", share: 0.19,
+          cities: [
+            { name: "新加坡", offset: 8 }, { name: "曼谷", offset: 7 },
+            { name: "吉隆坡", offset: 8 }, { name: "巴厘岛", offset: 8 },
+          ],
+        },
+        {
+          id: "europe", name: "欧洲钟楼", shortCities: "柏林 · 巴黎 · 伦敦", regionLights: 76,
+          color: "#84abff", soft: "rgba(132,171,255,0.13)", border: "rgba(132,171,255,0.46)", share: 0.21,
+          cities: [
+            { name: "柏林", offset: 1 }, { name: "巴黎", offset: 1 },
+            { name: "伦敦", offset: 0 }, { name: "里斯本", offset: 0 }, { name: "苏黎世", offset: 1 },
+          ],
+        },
+        {
+          id: "arctic", name: "极北雪原", shortCities: "雷克雅未克 · 特罗姆瑟", regionLights: 38,
+          color: "#b7d8ff", soft: "rgba(183,216,255,0.13)", border: "rgba(183,216,255,0.46)", share: 0.11,
+          cities: [
+            { name: "雷克雅未克", offset: 0 }, { name: "特罗姆瑟", offset: 1 },
+            { name: "赫尔辛基", offset: 2 }, { name: "奥斯陆", offset: 1 },
+          ],
+        },
+        {
+          id: "pacific", name: "太平洋岸", shortCities: "温哥华 · 旧金山 · 檀香山", regionLights: 56,
+          color: "#f4a8b5", soft: "rgba(244,168,181,0.13)", border: "rgba(244,168,181,0.46)", share: 0.13,
+          cities: [
+            { name: "温哥华", offset: -8 }, { name: "西雅图", offset: -8 },
+            { name: "旧金山", offset: -8 }, { name: "檀香山", offset: -10 },
+          ],
+        },
       ];
+      const PEER_CITIES = SKY_REALMS.flatMap((r) => r.cities);
+      let currentRealmId = "east_asia";
+      function getRealmById(id) {
+        return SKY_REALMS.find((r) => r.id === id) || SKY_REALMS[0];
+      }
       function formatCityTime(offsetHours) {
         const now = new Date();
         const utcMs = now.getTime() + now.getTimezoneOffset() * 60000;
@@ -2424,9 +3415,19 @@
         const mm = String(d.getMinutes()).padStart(2, "0");
         return `${hh}:${mm}`;
       }
-      function pickPeerCity() {
-        const c = PEER_CITIES[Math.floor(Math.random() * PEER_CITIES.length)];
+      function pickPeerCity(realmId = currentRealmId) {
+        const realm = getRealmById(realmId);
+        const pool = (realm && realm.cities.length) ? realm.cities : PEER_CITIES;
+        const c = pool[Math.floor(Math.random() * pool.length)];
         return { name: c.name, offset: c.offset, time: formatCityTime(c.offset) };
+      }
+      function updateRealmHud() {
+        if (!hudHintEl) return;
+        const realm = getRealmById(currentRealmId);
+        const sampleTime = formatCityTime(realm.cities[0].offset);
+        hudHintEl.textContent = isEn()
+          ? `Now · ${realmDisplayName(realm)} ${sampleTime} · Switch Sky ›`
+          : `此刻 · ${realm.name} ${sampleTime} · 切换夜空 ›`;
       }
 
       // Active silent co-breathing tether state (declared near startSilentMoment)
@@ -2464,7 +3465,238 @@
       function saveLog() {
         try { localStorage.setItem(LOG_STORAGE_KEY, JSON.stringify(myLog.slice(0, 24))); } catch {}
       }
+      // Anonymous poetic star identity (gender-free, zero login!) + consecutive nights streak + Bilingual (ZH/EN)
+      const LANG_KEY = "stillsky_lang_v1";
+      let currentLang = "zh";
+      try {
+        const savedLang = localStorage.getItem(LANG_KEY);
+        if (savedLang === "en" || savedLang === "zh") {
+          currentLang = savedLang;
+        } else {
+          currentLang = String(navigator.language || "").toLowerCase().startsWith("zh") ? "zh" : "en";
+        }
+      } catch {
+        currentLang = "zh";
+      }
+      const MOOD_EN = { amber: "Off Work", indigo: "Sleepless", peach: "Homesick", teal: "Drifting" };
+      const CITY_EN = {
+        "东京": "Tokyo", "京都": "Kyoto", "首尔": "Seoul", "台北": "Taipei", "北京": "Beijing", "上海": "Shanghai",
+        "新加坡": "Singapore", "曼谷": "Bangkok", "吉隆坡": "Kuala Lumpur", "巴厘岛": "Bali",
+        "柏林": "Berlin", "巴黎": "Paris", "伦敦": "London", "里斯本": "Lisbon", "苏黎世": "Zurich",
+        "雷克雅未克": "Reykjavik", "特罗姆瑟": "Tromsø", "赫尔辛基": "Helsinki", "奥斯陆": "Oslo",
+        "温哥华": "Vancouver", "西雅图": "Seattle", "旧金山": "San Francisco", "檀香山": "Honolulu",
+      };
+      const REALM_EN = {
+        east_asia: { name: "East Asia", cities: "Tokyo · Seoul · Beijing" },
+        sea: { name: "Southeast Asia", cities: "Singapore · Bangkok · Bali" },
+        europe: { name: "Europe", cities: "Berlin · Paris · London" },
+        arctic: { name: "Arctic North", cities: "Reykjavik · Tromsø" },
+        pacific: { name: "Pacific Coast", cities: "Vancouver · SF · Honolulu" },
+      };
+      const STAR_NAME_EN_MAP = {
+        "晚风": "Night Wind", "檐下雪": "Snow Eave", "栖云": "Cloud Rest", "听潮": "Tide Listener",
+        "折光": "Refract", "青灯": "Soft Lamp", "松影": "Pine Shadow", "渡霜": "Frost Drift",
+        "微澜": "Ripple", "归雁": "Homeward", "月隙": "Moon Gap", "拾光": "Light Keeper",
+        "白露": "Dew", "暮钟": "Dusk Bell", "星槎": "Star Boat", "浅眠": "Light Sleep",
+      };
+      const ROTATE_NOTES_SKY_EN = [
+        "Stepped outside after work; the night wind feels softer.",
+        "Put my phone down for a minute just to breathe.",
+        "Snow on the far hills, quiet in my chest.",
+        "If someone out there is awake too, goodnight.",
+        "Thinking of nothing, just listening to the wind.",
+        "Made it through today. Glad I'm here.",
+      ];
+      const ROTATE_NOTES_STREET_EN = [
+        "Lanterns feel warm on a snowy night. Hope you're well.",
+        "Just got home from the cold with a cup of warm tea.",
+        "Sending a quiet wish into the blue night and snow.",
+        "Different cities, same soft lantern light.",
+        "No rush tonight. Slow is okay.",
+      ];
+      const WHISPER_REPLIES_EN = [
+        "Seeing your light makes tonight feel less cold.",
+        "Can't sleep either. Let's sit a moment longer.",
+        "It's snowing softly here. Everything feels still.",
+        "Thanks for saying that. Sleep easy tonight.",
+        "Yeah, quiet company is enough sometimes.",
+        "Hope you dream a little lighter tonight.",
+      ];
+      const HOLD_PROMPTS_EN = [
+        "Anything you want to whisper tonight?",
+        "Leave a quiet note for yourself",
+        "A thought for someone far away?",
+        "Hand today's weight to the night wind",
+        "Or say nothing—just send a warm light",
+      ];
+      function isEn() { return currentLang === "en"; }
+      function cityLabel(name) { return isEn() ? (CITY_EN[name] || name) : name; }
+      function moodLabel(key) { return isEn() ? (MOOD_EN[key] || key) : ((MOODS[key] && MOODS[key].label) || key); }
+      function realmDisplayName(realm) { return isEn() ? ((REALM_EN[realm.id] && REALM_EN[realm.id].name) || realm.name) : realm.name; }
+      function realmDisplayCities(realm) { return isEn() ? ((REALM_EN[realm.id] && REALM_EN[realm.id].cities) || realm.shortCities) : realm.shortCities; }
+      function displayStarName(rawName) {
+        if (!isEn() || !rawName) return rawName || "";
+        const parts = rawName.split(" ");
+        return `${STAR_NAME_EN_MAP[parts[0]] || parts[0]}${parts[1] ? ` ${parts[1]}` : ""}`;
+      }
+      function applyLanguage(lang, { userSwitch = false } = {}) {
+        currentLang = lang === "en" ? "en" : "zh";
+        try { localStorage.setItem(LANG_KEY, currentLang); } catch {}
+        document.documentElement.lang = isEn() ? "en" : "zh-CN";
+        document.title = isEn() ? "Stillsky · Quiet Night Companion" : "静空 · Stillsky";
+
+        const btn = document.getElementById("langToggleBtn");
+        if (btn) btn.textContent = isEn() ? "中" : "EN";
+        const onlineWord = document.getElementById("onlineWord");
+        if (onlineWord) onlineWord.textContent = isEn() ? "awake" : "同在";
+        const tabSky = document.getElementById("tabSky");
+        if (tabSky) tabSky.textContent = isEn() ? "Sky" : "星空";
+        const tabStreet = document.getElementById("tabStreet");
+        if (tabStreet) tabStreet.textContent = isEn() ? "Chang'an" : "长安";
+
+        const avTitle = document.querySelector(".arrival-title");
+        if (avTitle) avTitle.textContent = isEn() ? "Stillsky" : "静空";
+        const avSub = document.getElementById("arrivalSub");
+        if (avSub) avSub.textContent = isEn() ? "Somewhere across the night, another light is glowing for you" : "世界另一端，也有灯在为你亮着";
+        const avHint = document.querySelector(".arrival-hint");
+        if (avHint) avHint.textContent = isEn() ? "Tap anywhere to enter" : "轻点任意处进入夜色";
+
+        moodBtns.forEach((b) => {
+          const span = b.querySelector("span:last-child");
+          if (span) span.textContent = moodLabel(b.dataset.mood);
+        });
+        const composeLbl = document.getElementById("composeLabel");
+        if (composeLbl) composeLbl.textContent = isEn() ? "Note" : "附言";
+        if (!chargeState.active && !litAwaitingChoice && launchTextEl) {
+          launchTextEl.textContent = isEn() ? "Hold to Light" : SCENES[currentScene].launchText;
+        }
+        if (microCaptionEl) {
+          microCaptionEl.textContent = isEn()
+            ? "Hold the lantern to light · Whisper a quiet wish"
+            : SCENES[currentScene].caption;
+        }
+
+        if (litFlyBtn) litFlyBtn.textContent = isEn() ? "Release Now" : "直接放飞";
+        if (litWriteBtn) litWriteBtn.textContent = isEn() ? "Add a Note" : "写一句寄语";
+        if (litCancelBtn) litCancelBtn.textContent = isEn() ? "Put Down" : "先放下";
+        if (litChoiceTitleEl && litAwaitingChoice) {
+          litChoiceTitleEl.textContent = isEn() ? "Your lantern is lit" : (currentScene === "street" ? "雪桥上的灯，点亮了" : "手中的灯，点亮了");
+        }
+
+        const compHead = document.querySelector(".composer-head span");
+        if (compHead) compHead.textContent = isEn() ? "Leave a short quiet note (optional)" : "留一句短短的话（可选）";
+        if (composerInputEl) composerInputEl.placeholder = isEn() ? "Write a wish, or leave blank to send pure light…" : "写一句想寄出的话，或留空只放一盏灯…";
+        if (composerSubmitEl && !composerSubmitEl.disabled) composerSubmitEl.textContent = isEn() ? "Release Lantern" : "举灯寄出";
+        const qPhrases = isEn()
+          ? [["Soft wind tonight, take care.", "Soft wind tonight"], ["No words needed. Watching the moon.", "Watch the moon"], ["You worked hard today. Rest well.", "Rest well"], ["Sending a quiet light your way.", "With you tonight"]]
+          : [["今晚的风很轻，祝你安好。", "今晚风很轻"], ["不说话也没关系，一起看会儿月亮。", "一起看月亮"], ["辛苦啦，早点休息。", "辛苦啦"], ["愿这盏微光陪你一会儿。", "陪你一会儿"]];
+        quickChips.forEach((chip, idx) => {
+          if (qPhrases[idx]) { chip.dataset.phrase = qPhrases[idx][0]; chip.textContent = qPhrases[idx][1]; }
+        });
+
+        const noteTip = document.getElementById("noteMicroTip");
+        if (noteTip) noteTip.textContent = isEn() ? "Send Warmth: pulse back · Sit: breathe quietly together" : "送暖光：隔空回一束光 · 陪坐：静默呼吸一会儿";
+        if (noteSitBtn) noteSitBtn.textContent = isEn() ? "Sit Together" : "陪坐一会儿";
+        if (noteCardShareBtn) noteCardShareBtn.textContent = isEn() ? "Star Card" : "生成星卡";
+
+        if (momentTapBtn) momentTapBtn.textContent = isEn() ? "Tap" : "轻拍";
+        if (momentChatToggleBtn) momentChatToggleBtn.textContent = isEn() ? "Whisper" : "说一句";
+        if (momentTwinBtn) momentTwinBtn.textContent = isEn() ? "Twin" : "双生灯";
+        if (momentLeaveBtn) momentLeaveBtn.textContent = isEn() ? "Goodnight" : "晚安";
+        const chatHead = document.querySelector(".moment-chat-head span");
+        if (chatHead) chatHead.textContent = isEn() ? "Ephemeral notes · vanish when leaving" : "限时纸条 · 离开即散";
+        if (momentInputEl) momentInputEl.placeholder = isEn() ? "Whisper a line (40 chars)…" : "轻声说一句（40 字内）…";
+        if (momentSendBtn) momentSendBtn.textContent = isEn() ? "Send" : "寄出";
+        const mPhrases = isEn()
+          ? [["Cold on your side too?", "Cold there?"], ["Wide awake, staring at the sky.", "Can't sleep"], ["Listening to the night together.", "Quiet night"], ["Wishing you a gentle morning.", "Gentle morning"]]
+          : [["你那边也冷吗？", "你那边也冷吗"], ["睡不着，在发呆。", "睡不着在发呆"], ["一起听会儿这片夜色。", "一起看夜色"], ["祝你明早顺心。", "祝你明早顺心"]];
+        momentChips.forEach((chip, idx) => {
+          if (mPhrases[idx]) { chip.dataset.whisper = mPhrases[idx][0]; chip.textContent = mPhrases[idx][1]; }
+        });
+
+        const logTitle = document.querySelector("#logBackdrop .log-title");
+        if (logTitle) logTitle.textContent = isEn() ? "My Starlog" : "我的星图";
+        const logDemoBtnEl = document.getElementById("logDemoBtn");
+        if (logDemoBtnEl) logDemoBtnEl.textContent = isEn() ? "Demo & Preview Tools" : "打开演示与预览工具";
+        const logInst = document.getElementById("logInstallBtn");
+        if (logInst) logInst.textContent = isEn() ? "+ Add Stillsky to Home Screen" : "+ 把「静空」添加到主屏幕（全屏无地址栏）";
+
+        const wHeadT = document.getElementById("worldRealmHeadTitle");
+        if (wHeadT) wHeadT.textContent = isEn() ? "Glide to another sky" : "飞往另一片夜空";
+        const wHeadS = document.getElementById("worldRealmHeadSub");
+        if (wHeadS) wHeadS.textContent = isEn() ? "Turns slowly along the dome" : "随星穹圆弧缓缓流转";
+        if (worldDriftBtn) worldDriftBtn.textContent = isEn() ? "Wander · Random Sky" : "随机漫游 · 去未知夜空";
+
+        // Refresh active dynamic views cleanly
+        updateRealmHud();
+        renderWorldSheet();
+        renderLogSheet();
+        if (userSwitch) {
+          // Translate visible peer notes cleanly so tapping any star matches the chosen language immediately!
+          const pool = currentScene === "street" ? streetLanterns : skyStars.filter((s) => s.isReal);
+          const nPool = isEn()
+            ? (currentScene === "street" ? ROTATE_NOTES_STREET_EN : ROTATE_NOTES_SKY_EN)
+            : (currentScene === "street" ? ROTATE_NOTES_STREET : ROTATE_NOTES_SKY);
+          pool.forEach((node) => {
+            if (!node.isMine) node.note = nPool[Math.floor(Math.random() * nPool.length)];
+          });
+          showWhisper(isEn() ? "Switched to English" : "已切换为中文", 1800, MOODS[currentMood].color);
+        }
+      }
+
+      const IDENTITY_KEY = "stillsky_identity_v1";
+      const STREAK_KEY = "stillsky_streak_v1";
+      const ONBOARD_KEY = "stillsky_onboard_v1";
+      const STAR_NAMES = ["晚风", "檐下雪", "栖云", "听潮", "折光", "青灯", "松影", "渡霜", "微澜", "归雁", "月隙", "拾光", "白露", "暮钟", "星槎", "浅眠"];
+      let myIdentity = null;
+      try {
+        const rawId = localStorage.getItem(IDENTITY_KEY);
+        if (rawId) myIdentity = JSON.parse(rawId);
+      } catch {}
+      if (!myIdentity || !myIdentity.starName) {
+        const n = STAR_NAMES[Math.floor(Math.random() * STAR_NAMES.length)];
+        const code = String(Math.floor(12 + Math.random() * 280)).padStart(3, "0");
+        myIdentity = { uid: `u_${Date.now().toString(36)}_${Math.random().toString(36).slice(2, 6)}`, starName: `${n} #${code}` };
+        try { localStorage.setItem(IDENTITY_KEY, JSON.stringify(myIdentity)); } catch {}
+      }
+      function getPeerStarName(node) {
+        if (!node) return "远方微光";
+        if (node.isMine) return myIdentity.starName;
+        if (node.starName) return node.starName;
+        const src = String(node.id || "0");
+        let h = 0;
+        for (let i = 0; i < src.length; i++) h = (h * 31 + src.charCodeAt(i)) >>> 0;
+        node.starName = `${STAR_NAMES[h % STAR_NAMES.length]} #${String(10 + (h % 289)).padStart(3, "0")}`;
+        return node.starName;
+      }
+      function todayKey() {
+        const d = new Date();
+        return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+      }
+      function readStreak() {
+        try {
+          const raw = JSON.parse(localStorage.getItem(STREAK_KEY) || "null");
+          if (raw && raw.count) return raw;
+        } catch {}
+        return { count: 1, lastDate: todayKey() };
+      }
+      function bumpStreakOnLaunch() {
+        const tk = todayKey();
+        const cur = readStreak();
+        if (cur.lastDate !== tk) {
+          const prev = new Date(`${cur.lastDate}T00:00:00`);
+          const nowD = new Date(`${tk}T00:00:00`);
+          const diffDays = Math.round((nowD - prev) / 86400000);
+          cur.count = diffDays === 1 ? cur.count + 1 : 1;
+          cur.lastDate = tk;
+          try { localStorage.setItem(STREAK_KEY, JSON.stringify(cur)); } catch {}
+        }
+        try { localStorage.setItem(ONBOARD_KEY, "1"); } catch {}
+        return cur.count;
+      }
+
       function addLogEntry({ scene, mood, note }) {
+        bumpStreakOnLaunch();
         const now = new Date();
         const hh = String(now.getHours()).padStart(2, "0");
         const mm = String(now.getMinutes()).padStart(2, "0");
@@ -2494,7 +3726,12 @@
       function renderLogSheet() {
         if (!logListEl) return;
         const totalEchoes = myLog.reduce((sum, item) => sum + (item.echoCount || 0), 0);
-        if (logSubEl) logSubEl.textContent = `已放飞 ${myLog.length} 盏 · 共收到 ${totalEchoes} 束远方回光`;
+        const streakCount = readStreak().count;
+        if (logSubEl) {
+          logSubEl.textContent = isEn()
+            ? `${displayStarName(myIdentity.starName)} · Night ${streakCount} · ${myLog.length} lanterns · ${totalEchoes} echoes`
+            : `${myIdentity.starName} · 第 ${streakCount} 夜 · 已放飞 ${myLog.length} 盏 · 收到 ${totalEchoes} 束回光`;
+        }
         if (logBannerEl) {
           if (unreadEchoes > 0) {
             logBannerTextEl.textContent = `昨晚睡后至今，有 ${unreadEchoes} 束来自远方的光回亮了你`;
@@ -2544,8 +3781,364 @@
 
       let activeMoment = null;
       let myStarRadiant = false; // Paid visual tier preview toggle (default: Free subtle personal locator!)
+      let rotateAcc = 0; // Organic sky-shard rotation timer (simulates 100+ users passing through calmly!)
+      let crowdSimActive = false;
+      let crowdCount = 1024;
+      let crowdTickAcc = 0;
+      let crowdLaunchAcc = 0;
+      const crowdSpecks = []; // Tiny distant background specks representing 1,000+ lights across the horizon!
       const tetherPulses = [];
       const echoTrails = [];
+      const momentMessages = [];
+      const MAX_REAL_NODES = 12; // 11 visible peers + 1 active personal star/lantern
+
+      const ROTATE_NOTES_SKY = [
+        "刚忙完抬头，风好像温柔了一点。",
+        "不想刷手机了，来这儿透口气。",
+        "远山有雪，心里挺安静的。",
+        "如果此刻有人同频，祝你晚安。",
+        "什么也没想，只是听着风声。",
+        "今天也撑过来了，辛苦自己。",
+      ];
+      const ROTATE_NOTES_STREET = [
+        "雪夜灯火很暖，愿你也安好。",
+        "刚从寒风里回到家，喝口热茶。",
+        "把心事寄给这片蓝天和飞雪。",
+        "隔着很远的城市，一起看一盏灯。",
+        "今夜不匆忙，慢一点也没关系。",
+      ];
+      const WHISPER_REPLIES = [
+        "嗯，看到你的灯感觉没那么冷了。",
+        "我也睡不着，一起再坐一会儿吧。",
+        "刚下完一点小雪，这会儿很安静。",
+        "谢谢你跟我说这句，晚安呀。",
+        "是呢，不用多说也觉得挺暖的。",
+        "祝你今晚做个轻一点的梦。",
+      ];
+
+      function renderMomentMsgs() {
+        if (!momentMsgsEl) return;
+        momentMsgsEl.innerHTML = "";
+        if (momentMessages.length === 0) {
+          const empty = document.createElement("div");
+          empty.className = "moment-msg-empty";
+          empty.textContent = "离开后即消散 · 不留历史聊天框";
+          momentMsgsEl.appendChild(empty);
+          return;
+        }
+        momentMessages.slice(-4).forEach((msg) => {
+          const bubble = document.createElement("div");
+          bubble.className = `moment-msg ${msg.who}`;
+          bubble.textContent = msg.text;
+          momentMsgsEl.appendChild(bubble);
+        });
+        momentMsgsEl.scrollTop = momentMsgsEl.scrollHeight;
+      }
+
+      function sendMomentWhisper(rawText) {
+        if (!activeMoment) return;
+        const text = (rawText || "").trim().slice(0, 40);
+        if (!text) return;
+        const m = activeMoment;
+        momentMessages.push({ who: "me", text });
+        renderMomentMsgs();
+        if (momentInputEl) momentInputEl.value = "";
+        // Launch glowing whisper pearl straight along the golden star-tether!
+        tetherPulses.push({ dir: 1, t: 0, dur: 0.95, rgb: m.myRgb, moodKey: m.myMoodKey, silent: true });
+        playTone(MOODS[m.myMoodKey].freq * 1.4, { type: "sine", dur: 0.6, gain: 0.032 });
+        vibrate(8);
+
+        // Simulated warm distant reply flowing back along the tether ~1.6s later
+        const targetPeerId = m.peerNode.id;
+        setTimeout(() => {
+          if (!activeMoment || activeMoment.peerNode.id !== targetPeerId) return;
+          const reply = WHISPER_REPLIES[Math.floor(Math.random() * WHISPER_REPLIES.length)];
+          tetherPulses.push({ dir: -1, t: 0, dur: 1.0, rgb: activeMoment.peerRgb, moodKey: activeMoment.peerMoodKey, silent: true });
+          playEchoCatchSound(activeMoment.peerMoodKey);
+          setTimeout(() => {
+            if (!activeMoment || activeMoment.peerNode.id !== targetPeerId) return;
+            momentMessages.push({ who: "peer", text: reply });
+            renderMomentMsgs();
+            if (momentChatEl && !momentChatEl.classList.contains("open")) {
+              showWhisper(`${activeMoment.cityName}：“${reply}”`, 3200, MOODS[activeMoment.peerMoodKey].color);
+            }
+          }, 920);
+        }, 1600);
+      }
+
+      let skyDriftAnim = null; // Slow curved celestial-dome arc rotation (scene painting stays 100% still!)
+
+      function getDriftTransform(x, y, node) {
+        if (!skyDriftAnim || !node || node.isMine || (activeMoment && activeMoment.peerNode.id === node.id)) {
+          return { x, y, alpha: 1 };
+        }
+        const pivotX = width * 0.5;
+        const pivotY = height * 1.48;
+        const maxAngle = 0.52; // ~30 deg sweep across the celestial dome
+        const t = skyDriftAnim.t;
+        let angle, alpha;
+        if (skyDriftAnim.phase === "out") {
+          const e = t * t * (3 - 2 * t);
+          angle = -maxAngle * e * skyDriftAnim.dir;
+          alpha = Math.max(0, 1 - e * 1.08);
+        } else {
+          const e = 1 - Math.pow(1 - t, 4);
+          angle = maxAngle * (1 - e) * skyDriftAnim.dir;
+          alpha = Math.min(1, e * 1.12);
+        }
+        const dx = x - pivotX;
+        const dy = y - pivotY;
+        const cos = Math.cos(angle), sin = Math.sin(angle);
+        return {
+          x: pivotX + dx * cos - dy * sin,
+          y: pivotY + dx * sin + dy * cos,
+          alpha,
+        };
+      }
+
+      function drawSkyDriftArc(ctx) {
+        if (!skyDriftAnim || prefersReducedMotion) return;
+        const t = skyDriftAnim.t;
+        const fade = skyDriftAnim.phase === "out"
+          ? Math.sin(Math.min(1, t) * Math.PI * 0.5)
+          : Math.cos(Math.min(1, t) * Math.PI * 0.5);
+        const pivotX = width * 0.5;
+        const pivotY = height * 1.48;
+        const baseR = height * (currentScene === "street" ? 1.24 : 1.18);
+        const shift = (skyDriftAnim.phase === "out" ? -t : (1 - t)) * skyDriftAnim.dir * 34;
+        ctx.save();
+        ctx.setLineDash([4, 14]);
+        ctx.lineDashOffset = shift;
+        ctx.lineWidth = 0.9;
+        ctx.strokeStyle = `rgba(222, 236, 255, ${0.13 * fade})`;
+        ctx.beginPath();
+        ctx.arc(pivotX, pivotY, baseR, -Math.PI * 0.72, -Math.PI * 0.28);
+        ctx.stroke();
+        ctx.setLineDash([2, 20]);
+        ctx.lineDashOffset = shift * 1.4;
+        ctx.strokeStyle = `rgba(255, 226, 174, ${0.10 * fade})`;
+        ctx.beginPath();
+        ctx.arc(pivotX, pivotY, baseR + height * 0.08, -Math.PI * 0.70, -Math.PI * 0.30);
+        ctx.stroke();
+        ctx.restore();
+      }
+
+      function driftToNextSky({ targetRealmId = null, randomRealm = false, filterMood = null, dir = null } = {}) {
+        if (skyDriftAnim) return;
+        let nextRealm;
+        if (targetRealmId) {
+          nextRealm = getRealmById(targetRealmId);
+        } else if (randomRealm) {
+          const others = SKY_REALMS.filter((r) => r.id !== currentRealmId);
+          nextRealm = others[Math.floor(Math.random() * others.length)] || SKY_REALMS[0];
+        } else {
+          const curIdx = SKY_REALMS.findIndex((r) => r.id === currentRealmId);
+          const step = dir === -1 ? -1 : 1;
+          nextRealm = SKY_REALMS[(curIdx + step + SKY_REALMS.length) % SKY_REALMS.length];
+        }
+
+        // Compute arc sweep direction intuitively from realm index order if not explicitly provided
+        const fromIdx = SKY_REALMS.findIndex((r) => r.id === currentRealmId);
+        const toIdx = SKY_REALMS.findIndex((r) => r.id === nextRealm.id);
+        const chosenDir = dir !== null ? dir : (toIdx >= fromIdx ? 1 : -1);
+
+        const lockedPeerId = activeMoment ? activeMoment.peerNode.id : null;
+        hideNoteCard();
+        playWhoosh(0.45);
+        for (let k = 0; k < 3; k++) {
+          spawnWindStreak({ y: height * (0.16 + k * 0.11), len: rand(170, 260), alpha: 0.22 });
+        }
+        vibrate(10);
+
+        if (nextRealm.id !== currentRealmId && !filterMood) {
+          showWhisper(isEn() ? `Turning toward ${realmDisplayName(nextRealm)}…` : `正沿星穹转往「${nextRealm.name}」…`, 2200, nextRealm.color);
+        }
+
+        const applySwap = () => {
+          currentRealmId = nextRealm.id;
+          const newCities = [];
+          const list = currentScene === "street"
+            ? streetLanterns.filter((l) => !l.isMine && l.id !== lockedPeerId)
+            : skyStars.filter((s) => s.isReal && !s.isMine && s.id !== lockedPeerId);
+
+          list.forEach((node, idx) => {
+            const c = pickPeerCity(nextRealm.id);
+            if (newCities.length < 3 && !newCities.includes(c.name)) newCities.push(c.name);
+            node.city = c.name; node.cityOffset = c.offset; node.localTime = c.time;
+            node.mood = (filterMood && idx % 3 !== 2) ? filterMood : MOOD_KEYS[Math.floor(Math.random() * MOOD_KEYS.length)];
+            node.note = currentScene === "street"
+              ? ROTATE_NOTES_STREET[Math.floor(Math.random() * ROTATE_NOTES_STREET.length)]
+              : ROTATE_NOTES_SKY[Math.floor(Math.random() * ROTATE_NOTES_SKY.length)];
+            node.timeLabel = "刚刚";
+            node.echoCount = Math.floor(rand(0, 4));
+            node.echoedByMe = false;
+            if (currentScene === "sky") {
+              const minX = width > 720 ? 0.29 : 0.11, maxX = width > 720 ? 0.71 : 0.89;
+              node.nx = rand(minX, maxX);
+              node.ny = rand(0.16, 0.45);
+              node.bloom = 0.55;
+            } else {
+              node.nx = rand(0.12, 0.88);
+              node.ny = rand(0.14, 0.37);
+            }
+            node.boost = 0.65;
+          });
+
+          updateRealmHud();
+          updateOnlineCount();
+          seedDepthRiver(nextRealm.id);
+          const localClock = formatCityTime(nextRealm.cities[0].offset);
+          const msg = isEn()
+            ? (filterMood
+              ? `${realmDisplayName(nextRealm)} · ${moodLabel(filterMood)} · ${newCities.slice(0, 2).map(cityLabel).join(" / ")} ${localClock}`
+              : `Arrived · ${realmDisplayName(nextRealm)} · ${newCities.slice(0, 2).map(cityLabel).join(" / ")} ${localClock}`)
+            : (filterMood
+              ? `${nextRealm.name} · 「${(MOODS[filterMood] || MOODS.amber).label}」 · ${newCities.join(" / ")} ${localClock}`
+              : `已抵达 · ${nextRealm.name} · ${newCities.join(" / ")} ${localClock}`);
+          showWhisper(msg, 3400, filterMood ? MOODS[filterMood].color : nextRealm.color);
+        };
+
+        if (prefersReducedMotion) {
+          applySwap();
+          return;
+        }
+        // Slow unhurried 2-phase celestial-dome arc rotation: 1.05s out + 1.45s in (painting stays still!)
+        skyDriftAnim = { phase: "out", t: 0, dur: 1.05, dir: chosenDir, onSwap: applySwap };
+      }
+
+      function getRegionTotal(realm = getRealmById(currentRealmId)) {
+        if (crowdSimActive) return Math.max(24, Math.round(crowdCount * realm.share));
+        return realm.regionLights || 100;
+      }
+
+      function renderWorldSheet() {
+        if (!worldMoodBarEl || !worldMoodGridEl || !worldRealmGridEl) return;
+        const realm = getRealmById(currentRealmId);
+        const total = crowdSimActive ? crowdCount : realm.regionLights;
+        const realmTotal = getRegionTotal(realm);
+        if (worldTotalTitleEl) {
+          worldTotalTitleEl.textContent = isEn()
+            ? (crowdSimActive ? `${realmDisplayName(realm)} · ${total.toLocaleString("en-US")} awake worldwide` : `${realmDisplayName(realm)} · ${realmTotal} lights · 12 nearby`)
+            : (crowdSimActive ? `此刻在 · ${realm.name}（全球 ${total.toLocaleString("en-US")} 盏）` : `此刻在 · ${realm.name}（${realmTotal} 盏 · 近景 12 盏）`);
+        }
+
+        // Realistic mood shares summing cleanly to displayed count
+        const weights = { amber: 0.33, indigo: 0.28, peach: 0.22, teal: 0.17 };
+        const counts = {};
+        let used = 0;
+        MOOD_KEYS.forEach((k, i) => {
+          if (i === MOOD_KEYS.length - 1) {
+            counts[k] = Math.max(1, total - used);
+          } else {
+            counts[k] = Math.max(1, Math.round(total * weights[k]));
+            used += counts[k];
+          }
+        });
+        const denom = Math.max(1, MOOD_KEYS.reduce((s, k) => s + counts[k], 0));
+
+        worldMoodBarEl.innerHTML = "";
+        worldMoodGridEl.innerHTML = "";
+        MOOD_KEYS.forEach((k) => {
+          const m = MOODS[k];
+          const seg = document.createElement("span");
+          seg.className = "world-bar-seg";
+          seg.style.width = `${(counts[k] / denom) * 100}%`;
+          seg.style.background = m.color;
+          seg.style.boxShadow = `0 0 8px ${m.color}`;
+          worldMoodBarEl.appendChild(seg);
+
+          const pill = document.createElement("button");
+          pill.type = "button";
+          pill.className = "world-mood-pill";
+          pill.style.setProperty("--w-soft", m.softCss);
+          pill.innerHTML = `
+            <span class="world-mood-orb" style="background:${m.color};box-shadow:0 0 10px ${m.color}, 0 0 18px ${m.glowCss};"></span>
+            <span class="world-mood-count">${counts[k]}</span>
+            <span class="world-mood-name">${moodLabel(k)}</span>
+          `;
+          pill.addEventListener("click", () => {
+            closeWorldSheet();
+            applyMood(k, { feedback: false });
+            driftToNextSky({ targetRealmId: currentRealmId, filterMood: k, dir: 1 });
+          });
+          worldMoodGridEl.appendChild(pill);
+        });
+
+        // Clear named sky realm destinations (one tap rotates the celestial dome there!)
+        worldRealmGridEl.innerHTML = "";
+        SKY_REALMS.forEach((r) => {
+          const isHere = r.id === currentRealmId;
+          const rCount = getRegionTotal(r);
+          const clock = formatCityTime(r.cities[0].offset);
+          const chip = document.createElement("button");
+          chip.type = "button";
+          chip.className = `world-realm-chip${isHere ? " active" : ""}`;
+          chip.style.setProperty("--r-soft", r.soft);
+          chip.style.setProperty("--r-border", r.border);
+          chip.innerHTML = `
+            <span class="world-realm-dot" style="background:${r.color};box-shadow:0 0 8px ${r.color};"></span>
+            <span class="world-realm-meta">
+              <span class="world-realm-name">${realmDisplayName(r)}${isHere ? `<span class="world-realm-here">${isEn() ? "Here" : "当前"}</span>` : ""}</span>
+              <span class="world-realm-sub">${clock} · ${rCount}${isEn() ? " lights · " : " 盏 · "}${realmDisplayCities(r)}</span>
+            </span>
+          `;
+          chip.addEventListener("click", () => {
+            closeWorldSheet();
+            driftToNextSky({ targetRealmId: r.id });
+          });
+          worldRealmGridEl.appendChild(chip);
+        });
+      }
+
+      function openWorldSheet() {
+        hideNoteCard();
+        renderWorldSheet();
+        if (worldBackdropEl) {
+          worldBackdropEl.classList.add("open");
+          worldBackdropEl.setAttribute("aria-hidden", "false");
+        }
+      }
+      function closeWorldSheet() {
+        if (worldBackdropEl) {
+          worldBackdropEl.classList.remove("open");
+          worldBackdropEl.setAttribute("aria-hidden", "true");
+        }
+      }
+
+      function rotatePeerBatch({ count = 1, announce = false } = {}) {
+        const lockedPeerId = activeMoment ? activeMoment.peerNode.id : null;
+        if (currentScene === "sky") {
+          const candidates = skyStars.filter((s) => s.isReal && !s.isMine && s.id !== lockedPeerId && !s.echoedByMe);
+          for (let i = 0; i < count && candidates.length > 0; i++) {
+            const old = candidates.shift();
+            const c = pickPeerCity();
+            old.city = c.name; old.cityOffset = c.offset; old.localTime = c.time;
+            old.mood = MOOD_KEYS[Math.floor(Math.random() * MOOD_KEYS.length)];
+            old.note = ROTATE_NOTES_SKY[Math.floor(Math.random() * ROTATE_NOTES_SKY.length)];
+            old.timeLabel = "刚刚";
+            old.echoCount = Math.floor(rand(0, 3));
+            old.nx = clamp(rand(width > 720 ? 0.30 : 0.12, width > 720 ? 0.70 : 0.88), 0.1, 0.9);
+            old.ny = rand(0.16, 0.45);
+            old.boost = 0.85; old.bloom = 0.75;
+          }
+          if (announce) showWhisper("已为你换来一批此刻亮着的星光", 2400, MOODS[currentMood].color);
+        } else if (currentScene === "street") {
+          const candidates = streetLanterns.filter((l) => !l.isMine && l.id !== lockedPeerId && !l.echoedByMe);
+          for (let i = 0; i < count && candidates.length > 0; i++) {
+            const old = candidates.shift();
+            const c = pickPeerCity();
+            old.city = c.name; old.cityOffset = c.offset; old.localTime = c.time;
+            old.mood = MOOD_KEYS[Math.floor(Math.random() * MOOD_KEYS.length)];
+            old.note = ROTATE_NOTES_STREET[Math.floor(Math.random() * ROTATE_NOTES_STREET.length)];
+            old.timeLabel = "刚刚";
+            old.echoCount = Math.floor(rand(0, 3));
+            old.ny = rand(0.32, 0.40);
+            old.nx = clamp(rand(0.14, 0.86), 0.12, 0.88);
+            old.boost = 0.85;
+          }
+          if (announce) showWhisper("已为你换来一批刚刚升起的天灯", 2400, MOODS[currentMood].color);
+        }
+      }
 
       function tetherCtrl(p1, p2) {
         return {
@@ -2675,6 +4268,9 @@
         }
         activeMoment = null;
         tetherPulses.length = 0;
+        momentMessages.length = 0;
+        renderMomentMsgs();
+        if (momentChatEl) momentChatEl.classList.remove("open");
         momentPillEl.classList.remove("show");
       }
 
@@ -2903,13 +4499,17 @@
         noteMoodDotEl.style.background = mood.color;
         noteMoodDotEl.style.boxShadow = `0 0 10px ${mood.color}`;
         if (incoming) {
-          noteMoodLabelEl.textContent = `来自远方的暖光 · ${mood.label}`;
+          noteMoodLabelEl.textContent = isEn()
+            ? `Warm Echo · ${displayStarName(getPeerStarName(node))}`
+            : `暖光回应 · ${getPeerStarName(node)}`;
         } else {
           noteMoodLabelEl.textContent = node.isMine
-            ? `我的 · ${mood.label}${myStarRadiant ? "（今夜最亮）" : ""}`
-            : mood.label;
+            ? (isEn() ? `Mine · ${displayStarName(myIdentity.starName)}${myStarRadiant ? " (Brightest)" : ""}` : `我的 · ${myIdentity.starName}${myStarRadiant ? "（最亮）" : ""}`)
+            : `${displayStarName(getPeerStarName(node))} · ${moodLabel(node.mood)}`;
         }
-        noteTimeLabelEl.textContent = node.city ? `${node.city} · ${node.localTime || formatCityTime(node.cityOffset ?? 8)}` : (node.timeLabel || "刚刚");
+        const tipEl = document.getElementById("noteMicroTip");
+        if (tipEl) tipEl.style.display = (node.isMine && !incoming) ? "none" : "block";
+        noteTimeLabelEl.textContent = node.city ? `${cityLabel(node.city)} · ${node.localTime || formatCityTime(node.cityOffset ?? 8)}` : (node.timeLabel || (isEn() ? "Just now" : "刚刚"));
         if (incoming) {
           noteBodyEl.textContent = node.note && node.note.trim()
             ? `对方刚接住了你的微光：“${node.note}”`
@@ -2936,7 +4536,9 @@
           if (noteSitBtn) noteSitBtn.style.display = "inline-flex";
           noteEchoBtn.style.display = "inline-flex";
           if (noteEchoBtnTextEl) {
-            noteEchoBtnTextEl.textContent = incoming ? "回一束暖光" : (node.echoedByMe ? "再送一束" : "送暖光");
+            noteEchoBtnTextEl.textContent = isEn()
+              ? (incoming ? "Send Back" : (node.echoedByMe ? "Send Again" : "Send Warmth"))
+              : (incoming ? "回一束暖光" : (node.echoedByMe ? "再送一束" : "送暖光"));
           }
           noteEchoBtn.classList.toggle("sent", !incoming && Boolean(node.echoedByMe));
         }
@@ -2952,12 +4554,120 @@
         noteTimer = setTimeout(hideNoteCard, 6200);
       }
 
+      const depthRiver = [];
+      let riverPace = 1.0;
+
+      function seedDepthRiver(realmId = currentRealmId) {
+        depthRiver.length = 0;
+        const realm = getRealmById(realmId);
+        const total = crowdSimActive ? Math.max(110, Math.round(crowdCount * realm.share)) : (realm.regionLights || 100);
+        // Keep ambient depth layer ultra-restrained so the 12 hero lights always stand out cleanly!
+        const ambientCount = clamp(Math.round((total - MAX_REAL_NODES) * 0.38), 10, crowdSimActive ? 52 : 36);
+        for (let i = 0; i < ambientCount; i++) {
+          const r1 = Math.random(), r2 = Math.random();
+          const band = (r1 + r2 - 1) * 0.095;
+          depthRiver.push({
+            s: (i / ambientCount + rand(-0.015, 0.015) + 1) % 1,
+            speed: rand(0.0045, 0.0095),
+            laneX: rand(0.08, 0.92),
+            band,
+            mood: MOOD_KEYS[Math.floor(Math.random() * MOOD_KEYS.length)],
+            phase: rand(0, Math.PI * 2),
+            sizeBias: rand(0.75, 1.15),
+            swayBias: rand(0.5, 1.2),
+            isMid: i % 4 === 0, // Only 25% gently visible mid motes; 75% whisper-soft distant dust
+          });
+        }
+      }
+
+      function drawMilkyWayFlow(ctx, dt) {
+        if (depthRiver.length === 0) return;
+        const dummyNode = { isMine: false, id: "__river__" };
+        const minX = width > 720 ? 0.24 : 0.06;
+        const maxX = width > 720 ? 0.76 : 0.94;
+        ctx.save();
+        for (let i = 0; i < depthRiver.length; i++) {
+          const d = depthRiver[i];
+          if (!prefersReducedMotion) d.s = (d.s + d.speed * dt * riverPace) % 1;
+          // Follow the painted diagonal Milky Way quietly with zero heavy additive fog
+          const t = d.s;
+          const xNorm = maxX - (maxX - minX) * t + d.band * 0.42;
+          const arcBow = Math.sin(t * Math.PI) * 0.055;
+          const yNorm = 0.09 + 0.33 * t - arcBow + d.band * 0.52;
+          const z = Math.pow(Math.sin(t * Math.PI), 0.85);
+          const tr = getDriftTransform(xNorm * width, yNorm * height, dummyNode);
+          const tw = prefersReducedMotion ? 0.85 : 0.65 + 0.35 * Math.sin(elapsed * (0.95 + d.swayBias * 0.45) + d.phase);
+          const m = MOODS[d.mood] || MOODS.amber;
+
+          const baseR = (d.isMid ? 0.85 + z * 0.75 : 0.5 + z * 0.48) * d.sizeBias;
+          const baseA = (d.isMid ? 0.12 + z * 0.22 : 0.06 + z * 0.13) * tw * tr.alpha;
+          if (baseA < 0.02) continue;
+          if (d.isMid) {
+            const haloSize = baseR * 5.2;
+            ctx.globalAlpha = baseA * 0.36;
+            ctx.drawImage(sprites[d.mood] || sprites.white, tr.x - haloSize * 0.5, tr.y - haloSize * 0.5, haloSize, haloSize);
+          }
+          ctx.fillStyle = d.isMid ? m.core : "#dfe8f8";
+          ctx.globalAlpha = clamp(baseA * 1.05, 0, 0.38);
+          ctx.beginPath();
+          ctx.arc(tr.x, tr.y, baseR, 0, Math.PI * 2);
+          ctx.fill();
+        }
+        ctx.restore();
+      }
+
+      function drawLanternRiverFlow(ctx, dt) {
+        if (depthRiver.length === 0) return;
+        const dummyNode = { isMine: false, id: "__river__" };
+        const sc = layout.sc || 1;
+        ctx.save();
+        for (let i = 0; i < depthRiver.length; i++) {
+          const d = depthRiver[i];
+          if (!prefersReducedMotion) d.s = (d.s + d.speed * 0.78 * dt * riverPace) % 1;
+          const t = d.s;
+          // Stay softly low near the far eaves/mountains (0.47 -> 0.25) so the upper sky stays clean for the 12 hero lanterns!
+          const driftX = Math.sin(t * Math.PI * 1.1 + d.phase) * 0.024 - t * 0.036 * (0.5 + windStrength * 0.35);
+          const xNorm = (d.laneX + driftX + 1) % 1;
+          const yNorm = 0.47 - t * 0.22;
+          const z = Math.pow(t, 0.7);
+          const fadeIn = clamp(t / 0.18, 0, 1);
+          const fadeOut = clamp((1 - t) / 0.30, 0, 1);
+          const tr = getDriftTransform(xNorm * width, yNorm * height, dummyNode);
+          const alpha = (d.isMid ? 0.14 + z * 0.22 : 0.08 + z * 0.14) * fadeIn * fadeOut * tr.alpha;
+          if (alpha < 0.02) continue;
+
+          const lx = tr.x + (prefersReducedMotion ? 0 : Math.sin(elapsed * 0.8 + d.phase) * 1.4 * z);
+          const ly = tr.y;
+          const r = (d.isMid ? 1.15 + z * 0.95 : 0.75 + z * 0.65) * d.sizeBias * sc;
+          if (d.isMid) {
+            const glow = r * 4.4;
+            ctx.globalAlpha = alpha * 0.28;
+            ctx.drawImage(sprites.warm, lx - glow * 0.5, ly - glow * 0.5, glow, glow);
+          }
+          ctx.globalAlpha = clamp(alpha, 0, 0.40);
+          ctx.fillStyle = d.isMid ? "#ffce85" : "#ffe4b5";
+          ctx.beginPath();
+          if (typeof ctx.roundRect === "function") {
+            ctx.roundRect(lx - r * 0.68, ly - r * 0.88, r * 1.36, r * 1.76, r * 0.44);
+          } else {
+            ctx.ellipse(lx, ly, r * 0.7, r * 0.9, 0, 0, Math.PI * 2);
+          }
+          ctx.fill();
+        }
+        ctx.restore();
+      }
+
       function updateOnlineCount() {
-        let count = 0;
-        if (currentScene === "sky") count = skyStars.filter((s) => s.isReal).length;
-        else if (currentScene === "river") count = riverBoats.length;
-        else count = streetLanterns.length;
-        onlineCountEl.textContent = String(count);
+        if (crowdSimActive) {
+          onlineCountEl.textContent = crowdCount.toLocaleString("en-US");
+          return;
+        }
+        const realm = getRealmById(currentRealmId);
+        onlineCountEl.textContent = String(realm.regionLights || (currentScene === "street" ? streetLanterns.length : skyStars.filter((s) => s.isReal).length));
+      }
+
+      function seedCrowdSpecks() {
+        seedDepthRiver(currentRealmId);
       }
 
       function applyMood(moodKey, { feedback = false } = {}) {
@@ -2996,12 +4706,13 @@
           const sc = SCENES[sceneKey];
           if (themeMetaEl) themeMetaEl.setAttribute("content", sc.themeColor);
           sceneBadgeEl.textContent = sc.badge;
-          launchTextEl.textContent = sc.launchText;
+          launchTextEl.textContent = isEn() ? "Hold to Light" : sc.launchText;
           launchIconEl.innerHTML = sc.icon;
           simRemoteLabel.textContent = sc.simRemoteLabel;
           simMagicLabel.textContent = sc.simMagicLabel;
           hudHintEl.textContent = sc.hint;
-          microCaptionEl.textContent = sc.caption;
+          updateRealmHud();
+          microCaptionEl.textContent = isEn() ? "Hold the lantern to light · Whisper a quiet wish" : sc.caption;
           if (sceneTabsWrapEl) sceneTabsWrapEl.dataset.active = sceneKey;
           sceneTabs.forEach((t) => t.setAttribute("aria-selected", t.dataset.scene === sceneKey ? "true" : "false"));
 
@@ -3011,6 +4722,13 @@
           constellations.length = 0;
           meteors.length = 0;
           risingLanterns.length = 0;
+          exitLitChoice({ resetCamera: false });
+          cameraState.mode = "idle";
+          cameraState.zoom = 1;
+          cameraState.tx = 0;
+          cameraState.ty = 0;
+          cameraState.lantern = null;
+          applyCameraStage();
           riverDrops.length = 0;
           fireworks.length = 0;
           smoke.length = 0;
@@ -3033,6 +4751,8 @@
           if (mineAfter) { mineAfter.boost = 1.1; mineAfter.bloom = 0.7; }
           sceneVeilEl.classList.remove("active");
           playWaveSound(currentMood);
+          ambientStep = 0;
+          if (soundEnabled && ambientStarted) scheduleAmbientTick();
           showWhisper(sc.enterMsg, 1900, MOODS[currentMood].color);
         }, 270);
       }
@@ -3275,23 +4995,23 @@
         if (isTang) {
           // ===== SNOWY CHANG'AN: Tang Dynasty Cloak & Silk Ribbon Traveler =====
           const silkTint = [Math.round(rgb[0] * 0.52 + 252 * 0.48), Math.round(rgb[1] * 0.52 + 236 * 0.48), Math.round(rgb[2] * 0.52 + 216 * 0.48)];
-          // Dual graceful drifting Tang silk ribbons (披帛)
-          drawRibbon(-2.5, ny + 1.5, 22 + windStrength * 7, 1.55, 0.0, 7.5, 0.62, silkTint);
-          drawRibbon(1.0, ny + 3.0, 17 + windStrength * 5.5, 1.15, 1.9, 10.5, 0.42, rgb);
+          // Dual graceful drifting Tang silk ribbons (披帛) clearly visible against the snowy canal
+          drawRibbon(-2.8, ny + 1.8, 25 + windStrength * 7.5, 1.85, 0.0, 6.8, 0.76, silkTint);
+          drawRibbon(1.2, ny + 3.2, 19 + windStrength * 6.0, 1.35, 1.9, 10.2, 0.56, rgb);
 
           // Subtle skirt hem shoes peeking beneath long robe
-          ctx.fillStyle = "#181524";
+          ctx.fillStyle = "#1d182b";
           ctx.beginPath();
           ctx.ellipse(-2.6, 0.2, 2.6, 1.25, 0, 0, Math.PI * 2);
           ctx.ellipse(2.8, 0.2, 2.6, 1.25, 0, 0, Math.PI * 2);
           ctx.fill();
 
-          // Long flowing layered Tang robe & fur-trimmed cloak
+          // Long flowing layered Tang robe & fur-trimmed cloak (warmed dusk indigo-plum to harmonize with painting)
           const robeGrad = ctx.createLinearGradient(-10, -29, 11, 0);
-          robeGrad.addColorStop(0.0, "#24223a");
-          robeGrad.addColorStop(0.55, "#17172b");
-          robeGrad.addColorStop(0.88, "#121324");
-          robeGrad.addColorStop(1.0, `rgba(${rgb[0]},${rgb[1]},${rgb[2]},${clamp(0.22 + light * 0.36, 0, 0.58)})`);
+          robeGrad.addColorStop(0.0, "#2f2946");
+          robeGrad.addColorStop(0.55, "#1f1d35");
+          robeGrad.addColorStop(0.88, "#17172b");
+          robeGrad.addColorStop(1.0, `rgba(${rgb[0]},${rgb[1]},${rgb[2]},${clamp(0.24 + light * 0.38, 0, 0.60)})`);
           ctx.fillStyle = robeGrad;
           ctx.beginPath();
           ctx.moveTo(-6.2, ny + 1.0);
@@ -3325,14 +5045,23 @@
           ctx.quadraticCurveTo(0, -17.2 + breathe * 0.3, 6.0, -18.5 + breathe * 0.3);
           ctx.stroke();
 
-          // Iconic white winter fur collar capelet (雪夜白毛领)
-          ctx.fillStyle = "rgba(232, 238, 248, 0.78)";
+          // Fluffy layered ivory winter fur collar capelet (soft gradient instead of flat white oval!)
+          const furGrad = ctx.createRadialGradient(-1, ny + 0.6, 1, 0, ny + 1.4, 7.4);
+          furGrad.addColorStop(0.0, "rgba(244, 240, 232, 0.82)");
+          furGrad.addColorStop(0.68, "rgba(218, 222, 236, 0.62)");
+          furGrad.addColorStop(1.0, "rgba(182, 188, 212, 0.16)");
+          ctx.fillStyle = furGrad;
           ctx.beginPath();
-          ctx.ellipse(0, ny + 1.2, 6.6, 2.35, 0, 0, Math.PI * 2);
+          ctx.moveTo(-6.8, ny + 1.6);
+          ctx.quadraticCurveTo(-4.2, ny - 0.8, 0, ny - 0.2);
+          ctx.quadraticCurveTo(4.2, ny - 0.8, 6.8, ny + 1.6);
+          ctx.quadraticCurveTo(3.2, ny + 4.4, 0, ny + 3.8);
+          ctx.quadraticCurveTo(-3.2, ny + 4.4, -6.8, ny + 1.6);
+          ctx.closePath();
           ctx.fill();
-          ctx.fillStyle = `rgba(${rgb[0]},${rgb[1]},${rgb[2]},${0.18 + light * 0.28})`;
+          ctx.fillStyle = `rgba(${rgb[0]},${rgb[1]},${rgb[2]},${0.16 + light * 0.24})`;
           ctx.beginPath();
-          ctx.ellipse(2.6, ny + 1.2, 3.8, 1.9, 0.08, 0, Math.PI * 2);
+          ctx.ellipse(2.8, ny + 1.4, 3.6, 1.8, 0.08, 0, Math.PI * 2);
           ctx.fill();
 
           // Graceful wide Tang sleeves (宽袖)
@@ -4004,12 +5733,13 @@
             bgCtx.fillStyle = topScrim;
             bgCtx.fillRect(0, 0, width, height * 0.14);
 
-            const botScrim = bgCtx.createLinearGradient(0, height * 0.77, 0, height);
-            botScrim.addColorStop(0, "rgba(5, 9, 20, 0)");
-            botScrim.addColorStop(0.56, "rgba(5, 9, 20, 0.34)");
-            botScrim.addColorStop(1, "rgba(4, 7, 16, 0.60)");
+            const botScrim = bgCtx.createLinearGradient(0, height * 0.72, 0, height);
+            botScrim.addColorStop(0.0, "rgba(5, 9, 20, 0)");
+            botScrim.addColorStop(0.38, "rgba(5, 9, 20, 0.28)");
+            botScrim.addColorStop(0.72, "rgba(4, 8, 18, 0.56)");
+            botScrim.addColorStop(1.0, "rgba(3, 6, 14, 0.78)");
             bgCtx.fillStyle = botScrim;
-            bgCtx.fillRect(0, height * 0.77, width, height * 0.23);
+            bgCtx.fillRect(0, height * 0.72, width, height * 0.28);
           }
           return;
         }
@@ -4759,18 +6489,18 @@
         }
         const sL = width > 720 ? 0.28 : 0.11, sR = width > 720 ? 0.72 : 0.89;
         const list = [
-          ["amber", 0.18, 0.30, "小屋的窗户还亮着，晚风吹得很轻。"],
-          ["amber", 0.68, 0.26, "刚回到家，抬头看见满天星光。"],
-          ["amber", 0.84, 0.40, "今晚不赶路了，在山坡上吹会儿风。"],
-          ["indigo", 0.14, 0.23, "睡不着没关系，陪安静的村子坐一会儿。"],
-          ["indigo", 0.38, 0.24, "凌晨的星空特别清澈，呼吸也慢下来了。"],
-          ["indigo", 0.79, 0.22, "把脑海里的噪音留在山谷雾里。"],
-          ["peach", 0.25, 0.44, "突然很想念家里那盏永远留着的灯。"],
-          ["peach", 0.55, 0.20, "有些思念不必拨通电话，寄给星星就好。"],
-          ["peach", 0.74, 0.45, "愿远方小屋里的灯火也暖融融的。"],
-          ["teal", 0.31, 0.35, "什么也不想做，只是站在草地上发呆。"],
-          ["teal", 0.60, 0.39, "把肩膀沉下来，深吸一口夜风。"],
-          ["amber", 0.48, 0.31, "从山坡上放飞了今夜第一盏孔明灯。", true],
+          ["amber", 0.18, 0.29, "小屋的窗户还亮着，晚风吹得很轻。"],
+          ["amber", 0.72, 0.25, "刚回到家，抬头看见满天星光。"],
+          ["amber", 0.86, 0.39, "今晚不赶路了，在山坡上吹会儿风。"],
+          ["indigo", 0.15, 0.21, "睡不着没关系，陪安静的村子坐一会儿。"],
+          ["indigo", 0.39, 0.22, "凌晨的星空特别清澈，呼吸也慢下来了。"],
+          ["indigo", 0.81, 0.21, "把脑海里的噪音留在山谷雾里。"],
+          ["peach", 0.27, 0.43, "突然很想念家里那盏永远留着的灯。"],
+          ["peach", 0.57, 0.19, "有些思念不必拨通电话，寄给星星就好。"],
+          ["peach", 0.74, 0.44, "愿远方小屋里的灯火也暖融融的。"],
+          ["teal", 0.33, 0.34, "什么也不想做，只是站在草地上发呆。"],
+          ["teal", 0.64, 0.38, "把肩膀沉下来，深吸一口夜风。"],
+          ["amber", 0.49, 0.30, "从山坡上放飞了今夜第一盏孔明灯。", true],
         ];
         list.forEach(([mood, fx, ny, note, isMine]) => {
           const city = isMine ? null : pickPeerCity();
@@ -4779,7 +6509,8 @@
             city: city ? city.name : "", cityOffset: city ? city.offset : 8, localTime: city ? city.time : "",
             timeLabel: isMine ? "今夜" : `${Math.floor(rand(2, 26))} 分钟前`,
             echoCount: isMine ? 1 : Math.floor(rand(0, 5)), echoedByMe: false,
-            isReal: true, isMine: Boolean(isMine), radius: isMine ? 3.1 : rand(2.3, 2.75), baseAlpha: 0.96,
+            isReal: true, isMine: Boolean(isMine), radius: isMine ? 2.55 : rand(2.3, 2.7), baseAlpha: 0.96,
+            driftVx: isMine ? 0 : rand(-0.0022, 0.0022), driftVy: isMine ? 0 : rand(-0.0008, 0.0008),
             twinkleSpeed: rand(0.9, 1.7), twinklePhase: rand(0, Math.PI * 2),
             pulseSpeed: rand(0.55, 0.88), pulsePhase: rand(0, Math.PI * 2), boost: 0, bloom: 0,
           });
@@ -4814,18 +6545,20 @@
       function seedStreetLanterns() {
         streetLanterns.length = 0;
         streetRows.length = 0;
-        // Organically scattered floating sky lanterns across the open sapphire twilight sky (no abrupt ropes!)
+        // 12 airy drifting sky lanterns (11 rotating peers + 1 mine) — alive & spacious!
         const spots = [
-          { nx: 0.16, ny: 0.24, scale: 0.34, mood: "amber", isMine: false },
-          { nx: 0.25, ny: 0.14, scale: 0.26, mood: "peach", isMine: false },
-          { nx: 0.36, ny: 0.27, scale: 0.42, mood: "amber", isMine: false },
-          { nx: 0.45, ny: 0.16, scale: 0.30, mood: "indigo", isMine: false },
-          { nx: 0.56, ny: 0.25, scale: 0.50, mood: "amber", isMine: true },
-          { nx: 0.67, ny: 0.13, scale: 0.27, mood: "teal", isMine: false },
-          { nx: 0.74, ny: 0.29, scale: 0.44, mood: "peach", isMine: false },
-          { nx: 0.84, ny: 0.19, scale: 0.33, mood: "indigo", isMine: false },
-          { nx: 0.62, ny: 0.35, scale: 0.38, mood: "teal", isMine: false },
-          { nx: 0.28, ny: 0.34, scale: 0.31, mood: "peach", isMine: false },
+          { nx: 0.14, ny: 0.24, scale: 0.33, mood: "amber", isMine: false },
+          { nx: 0.24, ny: 0.14, scale: 0.26, mood: "peach", isMine: false },
+          { nx: 0.34, ny: 0.28, scale: 0.36, mood: "indigo", isMine: false },
+          { nx: 0.44, ny: 0.17, scale: 0.29, mood: "amber", isMine: false },
+          { nx: 0.54, ny: 0.26, scale: 0.36, mood: "amber", isMine: true },
+          { nx: 0.64, ny: 0.13, scale: 0.26, mood: "teal", isMine: false },
+          { nx: 0.72, ny: 0.29, scale: 0.39, mood: "peach", isMine: false },
+          { nx: 0.82, ny: 0.18, scale: 0.31, mood: "indigo", isMine: false },
+          { nx: 0.88, ny: 0.31, scale: 0.35, mood: "teal", isMine: false },
+          { nx: 0.61, ny: 0.35, scale: 0.33, mood: "peach", isMine: false },
+          { nx: 0.28, ny: 0.35, scale: 0.30, mood: "teal", isMine: false },
+          { nx: 0.48, ny: 0.33, scale: 0.32, mood: "indigo", isMine: false },
         ];
         const notes = [
           "朱雀街灯火初上，晚风似有旧年诗声。",
@@ -4979,14 +6712,19 @@
           if (currentScene === "sky") {
             const hasPaintedSky = !customBgs.sky && builtinSkyReady;
             if (hasPaintedSky) {
-              const cottages = [
-                { u: 0.17, v: 0.625 },
-                { u: 0.22, v: 0.648 },
-                { u: 0.30, v: 0.635 },
+              const launchSpots = [
+                { u: 0.17, v: 0.625, ridge: false }, // left cottage 1
+                { u: 0.22, v: 0.648, ridge: false }, // left cottage 2
+                { u: 0.30, v: 0.635, ridge: false }, // left cottage 3
+                { u: 0.11, v: 0.525, ridge: true },  // behind far left mountain ridge
+                { u: 0.28, v: 0.535, ridge: true },  // behind left-mid snowy crest
+                { u: 0.48, v: 0.560, ridge: true },  // deep misty center valley pass
+                { u: 0.60, v: 0.545, ridge: true },  // behind mid-right mountain ridge
+                { u: 0.80, v: 0.530, ridge: true },  // behind far right snowy peak
               ];
-              const pick = cottages[Math.floor(Math.random() * cottages.length)];
+              const pick = launchSpots[Math.floor(Math.random() * launchSpots.length)];
               const pt = mapBgCoverPoint(builtinSkyBg, pick.u, pick.v);
-              startX = pt.x + rand(-4, 4);
+              startX = pt.x + rand(-8, 8);
               startY = pt.y + rand(-3, 2);
             } else {
               const sc = layout.sc;
@@ -5037,8 +6775,11 @@
               });
             }
           }
-          playTone(mood.fifth, { type: "sine", dur: 1.65, gain: 0.024 });
-          playTone(mood.freq * 2, { type: "triangle", dur: 1.2, gain: 0.014, delay: 0.14 });
+          // Keep remote launches whisper-quiet inside the hall reverb so crowd mode stays peaceful
+          if (Math.random() < 0.45) {
+            const { fifth } = pickHarmonicPair(moodKey);
+            playTone(fifth, { dur: 2.2, gain: 0.015, attack: 0.08, cutoff: 980, pan: startX < width * 0.5 ? -0.35 : 0.35 });
+          }
 
           // Subtle foreground reaction: little person tilts head gently toward the distant lantern
           person.targetHead = Math.max(person.targetHead, 0.42);
@@ -5093,6 +6834,7 @@
         };
         risingLanterns.push(l);
         if (!isRemote) person.trackedLantern = l;
+        return l;
       }
 
       function sendPeerEcho(node, { openCard = false } = {}) {
@@ -5321,17 +7063,57 @@
 
         if (chargeState.active) {
           const holdSec = (performance.now() - chargeState.startedAt) / 1000;
-          chargeState.progress = clamp((holdSec - 0.08) / 1.05, 0, 1);
+          // Unhurried, deeply ceremonial 2.4s lighting ritual!
+          chargeState.progress = clamp((holdSec - 0.08) / 2.35, 0, 1);
           const cp = chargeState.progress;
-          // Organic radial core bloom inside the button + circular SVG charge ring!
-          launchFillEl.style.opacity = String(0.18 + cp * 0.52);
-          launchFillEl.style.transform = `scale(${0.22 + cp * 0.98})`;
+          launchFillEl.style.opacity = String(0.18 + cp * 0.62);
+          launchFillEl.style.transform = `scale(${0.22 + cp * 1.02})`;
           if (chargeRingProgEl) {
             chargeRingProgEl.style.strokeDashoffset = String(RING_CIRC * (1 - cp));
           }
-          person.targetArm = 0.25 + cp * 0.75;
-          person.targetHead = 0.2 + cp * 0.65;
-          person.localLight = Math.max(person.localLight, 0.45 + cp * 0.65);
+          person.targetArm = 0.16 + cp * 0.84;
+          person.targetHead = 0.18 + cp * 0.72;
+          person.localLight = Math.max(person.localLight, 0.45 + cp * 0.95);
+
+          // Gather warm candlelight embers toward the traveler's lifted lantern during the slow lighting
+          if (!prefersReducedMotion) {
+            chargeState.gatherAcc += dt;
+            if (chargeState.gatherAcc >= 0.13) {
+              chargeState.gatherAcc = 0;
+              const hand = getPersonHandXY();
+              const ang = rand(0, Math.PI * 2), dist = rand(20, 44) * layout.sc;
+              const rgb = (MOODS[currentMood] || MOODS.amber).rgb;
+              spawnParticle(hand.x + Math.cos(ang) * dist, hand.y + Math.sin(ang) * dist, rgb, {
+                vx: -Math.cos(ang) * 28, vy: -Math.sin(ang) * 28 - 8, radius: rand(0.9, 1.9), life: 0.62,
+              });
+            }
+          }
+          // Gentle poetic stage cues during the 2.4s hold
+          if (cp >= 0.32 && chargeState.stage === 0) {
+            chargeState.stage = 1;
+            launchTextEl.textContent = isEn() ? "Warming up…" : "火苗渐暖…";
+            if (holdPromptSubEl) holdPromptSubEl.textContent = isEn() ? "Keep holding as the flame grows" : "继续按住，等灯火慢慢亮起";
+          }
+          if (cp >= 0.68 && chargeState.stage === 1) {
+            chargeState.stage = 2;
+            launchTextEl.textContent = isEn() ? "Almost lit…" : "快点亮了…";
+            if (holdPromptSubEl) holdPromptSubEl.textContent = isEn() ? "Release or add a note once lit" : "点亮后可以选择直接放飞或写寄语";
+          }
+          if (cp >= 0.995 && !chargeState.ready) {
+            // Auto-lock right into the lit close-up choice bar — user can lift thumb effortlessly!
+            enterLitChoice();
+          }
+        } else if (litAwaitingChoice) {
+          person.targetArm = 1.0;
+          person.targetHead = 0.85;
+          person.localLight = Math.max(person.localLight, 1.05 + Math.sin(elapsed * 2.6) * 0.12);
+          if (!prefersReducedMotion && Math.random() < dt * 3.5) {
+            const hand = getPersonHandXY();
+            const rgb = (MOODS[currentMood] || MOODS.amber).rgb;
+            spawnParticle(hand.x + rand(-5, 5), hand.y - rand(2, 8), rgb, {
+              vx: rand(-8, 4), vy: rand(-26, -12), radius: rand(0.8, 1.5), life: 0.72,
+            });
+          }
         } else if (person.trackedLantern) {
           person.targetArm = person.trackedLantern.t < 0.14 ? 0.95 : 0.06;
           person.targetHead = person.trackedLantern.t < 0.72 ? 0.95 : 0.15;
@@ -5339,6 +7121,75 @@
         } else {
           person.targetArm = 0;
           person.targetHead = 0.12;
+        }
+
+        // Straight-line Crane Camera Choreography (zero sideways wobble or edge kinks!)
+        if (!prefersReducedMotion) {
+          const hand = getPersonHandXY();
+          const litZoom = currentScene === "street" ? 1.48 : 1.42;
+          const litPose = computeClampedPose(hand.x, hand.y - 16 * layout.sc, width * 0.5, height * 0.52, litZoom);
+          let targetPose = { tx: 0, ty: 0, z: 1 };
+          let directSet = false;
+          let lerpRate = 2.6;
+
+          if (cameraState.mode === "lighting") {
+            // Pure straight-line push-in along one eased scalar from (0,0,1) -> litPose
+            const cp = clamp(chargeState.progress, 0, 1);
+            const e = cp < 0.5 ? 4 * cp * cp * cp : 1 - Math.pow(-2 * cp + 2, 3) / 2;
+            targetPose = {
+              tx: litPose.tx * e,
+              ty: litPose.ty * e,
+              z: 1 + (litPose.z - 1) * e,
+            };
+            directSet = true;
+          } else if (cameraState.mode === "lit") {
+            // Perfectly still close-up (zero breathing wobble)
+            targetPose = litPose;
+            lerpRate = 3.2;
+          } else if (cameraState.mode === "follow") {
+            const fl = cameraState.lantern;
+            if (!fl || fl.converted || fl.t >= 0.85) {
+              cameraState.mode = "pullback";
+              cameraState.lantern = null;
+            } else {
+              // Straight vertical crane lift + smooth pull-back — NEVER chases horizontal wind sway!
+              const fp = clamp(fl.t / 0.85, 0, 1);
+              const ez = 1 - Math.pow(1 - fp, 1.35);
+              const z = litZoom + (1 - litZoom) * ez;
+              const straightPose = computeClampedPose(width * 0.5, fl.y, width * 0.5, height * 0.48, z);
+              targetPose = {
+                tx: litPose.tx * (1 - ez) + straightPose.tx * ez,
+                ty: straightPose.ty,
+                z,
+              };
+              lerpRate = 3.2;
+            }
+          } else if (cameraState.mode === "pullback") {
+            // Mathematically dead-straight pull-back to panorama (0, 0, 1)
+            targetPose = { tx: 0, ty: 0, z: 1 };
+            lerpRate = 2.1;
+            if (Math.abs(cameraState.zoom - 1) < 0.004 && Math.abs(cameraState.tx) < 0.5 && Math.abs(cameraState.ty) < 0.5) {
+              cameraState.zoom = 1;
+              cameraState.tx = 0;
+              cameraState.ty = 0;
+              cameraState.mode = "idle";
+              applyCameraStage();
+            }
+          }
+
+          if (cameraState.mode !== "idle") {
+            if (directSet) {
+              cameraState.tx = targetPose.tx;
+              cameraState.ty = targetPose.ty;
+              cameraState.zoom = targetPose.z;
+            } else {
+              const k = Math.min(1, dt * lerpRate);
+              cameraState.tx += (targetPose.tx - cameraState.tx) * k;
+              cameraState.ty += (targetPose.ty - cameraState.ty) * k;
+              cameraState.zoom += (targetPose.z - cameraState.zoom) * k;
+            }
+            applyCameraStage();
+          }
         }
         if (person.waveTimer > 0) person.waveTimer = Math.max(0, person.waveTimer - dt);
         if (person.cottagePulse > 0) person.cottagePulse = Math.max(0, person.cottagePulse - dt * 0.6);
@@ -5351,8 +7202,29 @@
         person.headTilt += (person.targetHead - person.headTilt) * Math.min(1, dt * 4.8);
         person.localLight += ((person.lanternHeld ? 0.28 : 0.08) - person.localLight) * Math.min(1, dt * 2.2);
 
+        // Advance slow curved celestial-dome arc rotation (painting stays still, only stars/lanterns rotate!)
+        if (skyDriftAnim) {
+          skyDriftAnim.t += dt / skyDriftAnim.dur;
+          if (skyDriftAnim.t >= 1) {
+            if (skyDriftAnim.phase === "out") {
+              if (skyDriftAnim.onSwap) skyDriftAnim.onSwap();
+              skyDriftAnim.phase = "in";
+              skyDriftAnim.t = 0;
+              skyDriftAnim.dur = 1.45;
+            } else {
+              skyDriftAnim = null;
+            }
+          }
+        }
+        drawSkyDriftArc(fgCtx);
+
+        // Softly slow the entire 100-light Milky Way / lantern river when user engages a star or co-breathing!
+        const targetRiverPace = (activeMoment || (noteCardEl && noteCardEl.classList.contains("show"))) ? 0.14 : 1.0;
+        riverPace += (targetRiverPace - riverPace) * Math.min(1, dt * 3.2);
+
         /* ---- Scene 1: SKY VILLAGE ---- */
         if (currentScene === "sky") {
+          drawMilkyWayFlow(fgCtx, dt);
           for (let i = constellations.length - 1; i >= 0; i--) {
             const c = constellations[i]; c.age += dt;
             const p = c.age / c.duration;
@@ -5392,13 +7264,31 @@
             fgCtx.drawImage(sprites.warm, mt.x - 16, mt.y - 16, 32, 32); fgCtx.restore();
           }
 
+          // Gentle automatic organic sky rotation (~18s swaps 1 untouched peer light so 100+ users all shine!)
+          if (!prefersReducedMotion && currentScene === "sky") {
+            rotateAcc += dt;
+            if (rotateAcc >= 18) {
+              rotateAcc = 0;
+              rotatePeerBatch({ count: 1, announce: false });
+            }
+          }
+
           for (const s of skyStars) {
             if (s.boost > 0) s.boost = Math.max(0, s.boost - dt * 0.9);
             if (s.bloom > 0) s.bloom = Math.max(0, s.bloom - dt * 0.56);
-            const p = getNodeXY(s);
-          const isMineRadiant = s.isMine && myStarRadiant;
+            if (s.isReal && !s.isMine && !prefersReducedMotion && s.driftVx) {
+              s.nx += s.driftVx * dt;
+              s.ny += s.driftVy * dt;
+              const minX = width > 720 ? 0.27 : 0.10, maxX = width > 720 ? 0.73 : 0.90;
+              if (s.nx < minX || s.nx > maxX) s.driftVx = -s.driftVx;
+              if (s.ny < 0.13 || s.ny > 0.47) s.driftVy = -s.driftVy;
+            }
+            const pRaw = getNodeXY(s);
+            const drift = s.isReal ? getDriftTransform(pRaw.x, pRaw.y, s) : { x: pRaw.x, y: pRaw.y, alpha: 1 };
+            const p = { x: drift.x, y: drift.y };
+            const isMineRadiant = s.isMine && myStarRadiant;
             const tw = prefersReducedMotion ? 0.88 : 0.72 + 0.28 * Math.sin(elapsed * s.twinkleSpeed + s.twinklePhase);
-            const alpha = clamp(s.baseAlpha * tw + s.boost * 0.48 + (isMineRadiant ? 0.14 : 0), 0, 1);
+            const alpha = clamp((s.baseAlpha * tw + s.boost * 0.48 + (isMineRadiant ? 0.14 : 0)) * drift.alpha, 0, 1);
             const baseR = s.isMine && !myStarRadiant ? 2.55 : s.radius;
             const r = baseR * (isMineRadiant ? 1.48 : 1) * (1 + s.boost * 0.55);
             const m = MOODS[s.mood], rgb = m ? m.rgb : [220, 232, 255];
@@ -5426,8 +7316,11 @@
 
             fgCtx.save(); fgCtx.globalCompositeOperation = "lighter";
             const breath = prefersReducedMotion ? 1 : 0.92 + 0.18 * Math.sin(elapsed * s.pulseSpeed * 1.45 + s.pulsePhase);
-            const gs = r * (isMineRadiant ? 26 : s.isReal ? 17.5 : 8) * breath + s.bloom * 44 + s.boost * 24;
-            fgCtx.globalAlpha = clamp(alpha * (isMineRadiant ? 0.96 : s.isReal ? 0.78 : 0.5) + s.bloom * 0.42, 0, 1);
+            // Keep ordinary peer bloom calm so the Paid "今夜最亮之星" always reigns supreme!
+            const peerBloom = isMineRadiant ? s.bloom * 48 : s.bloom * 16;
+            const peerBoost = isMineRadiant ? s.boost * 24 : s.boost * 9;
+            const gs = r * (isMineRadiant ? 26 : s.isReal ? 15.5 : 8) * breath + peerBloom + peerBoost;
+            fgCtx.globalAlpha = clamp(alpha * (isMineRadiant ? 0.96 : s.isReal ? 0.72 : 0.48) + (isMineRadiant ? s.bloom * 0.42 : s.bloom * 0.18), 0, 1);
             fgCtx.drawImage(sprites[s.mood] || sprites.white, p.x - gs * 0.5, p.y - gs * 0.5, gs, gs);
             if (isMineRadiant) {
               const wg = r * 20 * breath;
@@ -5435,8 +7328,8 @@
               fgCtx.drawImage(sprites.warm, p.x - wg * 0.5, p.y - wg * 0.5, wg, wg);
             }
             if (s.isReal) {
-              const gl = r * (isMineRadiant ? 19.5 : 9.8) * (0.86 + 0.22 * Math.sin(elapsed * s.twinkleSpeed * 1.1 + s.twinklePhase)) + s.boost * 18 + s.bloom * 34;
-              fgCtx.globalAlpha = clamp((isMineRadiant ? 0.92 : 0.42) * tw + s.boost * 0.5, 0, 1);
+              const gl = r * (isMineRadiant ? 19.5 : 7.8) * (0.86 + 0.22 * Math.sin(elapsed * s.twinkleSpeed * 1.1 + s.twinklePhase)) + (isMineRadiant ? s.boost * 18 + s.bloom * 34 : s.boost * 5 + s.bloom * 9);
+              fgCtx.globalAlpha = clamp((isMineRadiant ? 0.92 : 0.28) * tw + (isMineRadiant ? s.boost * 0.5 : s.boost * 0.14), 0, isMineRadiant ? 1 : 0.46);
               fgCtx.drawImage(sprites.glint, p.x - gl * 0.5, p.y - gl * 0.5, gl, gl);
             }
             fgCtx.restore();
@@ -5740,6 +7633,7 @@
           }
 
           // Free-floating perspective-scaled sky lanterns drifting gracefully over the sapphire twilight sky
+          drawLanternRiverFlow(fgCtx, dt);
           for (const l of streetLanterns) {
             if (l.pendingPower > 0) {
               l.pendingDelay -= dt;
@@ -5752,6 +7646,16 @@
               if (l.ny < 0.065) {
                 l.ny = 0.405 + Math.random() * 0.04;
                 l.nx = clamp(l.baseNx + rand(-0.08, 0.08), 0.12, 0.90);
+                // Smoothly swap in a fresh anonymous traveler when rising again (unless locked in activeMoment!)
+                if (!l.isMine && (!activeMoment || activeMoment.peerNode.id !== l.id)) {
+                  const nc = pickPeerCity();
+                  l.city = nc.name; l.cityOffset = nc.offset; l.localTime = nc.time;
+                  l.mood = MOOD_KEYS[Math.floor(Math.random() * MOOD_KEYS.length)];
+                  l.note = ROTATE_NOTES_STREET[Math.floor(Math.random() * ROTATE_NOTES_STREET.length)];
+                  l.timeLabel = "刚刚";
+                  l.echoCount = Math.floor(rand(0, 3));
+                  l.echoedByMe = false;
+                }
               }
               if (l.nx < 0.08) l.nx = 0.92;
               const sway = Math.sin(elapsed * 1.15 + l.swayPhase) * 0.048 - windStrength * 0.025;
@@ -5759,9 +7663,11 @@
               l.angVel *= Math.pow(0.32, dt);
               l.angle += l.angVel * dt;
             }
-            const pos = getNodeXY(l);
+            const posRaw = getNodeXY(l);
+            const drift = getDriftTransform(posRaw.x, posRaw.y, l);
+            const pos = { x: drift.x, y: drift.y };
             if (l.floating) {
-              const edgeFade = Math.min(clamp((l.ny - 0.065) / 0.06, 0, 1), clamp((0.42 - l.ny) / 0.07, 0, 1));
+              const edgeFade = Math.min(clamp((l.ny - 0.065) / 0.06, 0, 1), clamp((0.42 - l.ny) / 0.07, 0, 1)) * drift.alpha;
               const depthAlpha = (0.58 + (l.scale - 0.24) * 1.05) * edgeFade;
               const m = MOODS[l.mood] || MOODS.amber;
               const rgb = m.rgb;
@@ -5837,16 +7743,17 @@
           drawLittlePerson(fgCtx, layout.bridgePersonX, layout.bridgePersonY, hasPaintedStreet ? { customScale: layout.sc * 0.96 } : {});
         }
 
-        /* ---- Shared Held Lantern while Idle / Charging ---- */
-        if (person.lanternHeld > 0 || chargeState.active) {
+        /* ---- Shared Held Lantern while Idle / Charging / Lit Choice ---- */
+        if (person.lanternHeld > 0 || chargeState.active || litAwaitingChoice) {
           const hand = getPersonHandXY();
-          const cp = chargeState.active ? chargeState.progress : 0;
+          const cp = litAwaitingChoice ? 1 : (chargeState.active ? chargeState.progress : 0);
           if (currentScene === "river") {
             const scHeld = (0.44 + cp * 0.34) * layout.sc;
             drawLotusLantern(fgCtx, hand.x, hand.y + 4 * layout.sc, scHeld, currentMood, cp * 0.9, false);
           } else {
             const scHeld = (0.34 + cp * 0.36) * layout.sc;
-            drawKongmingLantern(fgCtx, hand.x, hand.y - 8 * layout.sc * (0.4 + cp * 0.5), scHeld, Math.sin(elapsed * 2.2) * 0.05, chargeState.active ? 0.72 + cp * 0.28 : 0.62, currentMood, Math.sin(elapsed * 10) * 0.2);
+            const litAlpha = (chargeState.active || litAwaitingChoice) ? 0.72 + cp * 0.28 : 0.62;
+            drawKongmingLantern(fgCtx, hand.x, hand.y - 8 * layout.sc * (0.4 + cp * 0.5), scHeld, Math.sin(elapsed * 2.2) * 0.05, litAlpha, currentMood, Math.sin(elapsed * 10) * 0.2);
           }
           if (chargeState.active && !prefersReducedMotion && cp > 0.08) {
             chargeState.gatherAcc += dt;
@@ -5915,9 +7822,10 @@
               if (sf.x < -8) sf.x = width + 8;
               if (sf.x > width + 8) sf.x = -8;
               const warmZone = currentScene === "street" && sf.y > height * 0.36 && sf.y < height * 0.72;
+              const uiBandDim = sf.y > height * 0.74 && sf.y < height * 0.86 ? 0.38 : 1;
               fgCtx.fillStyle = warmZone
-                ? `rgba(255, 240, 212, ${sf.alpha})`
-                : `rgba(228, 240, 255, ${sf.alpha})`;
+                ? `rgba(255, 240, 212, ${sf.alpha * uiBandDim})`
+                : `rgba(228, 240, 255, ${sf.alpha * uiBandDim})`;
               fgCtx.beginPath();
               fgCtx.arc(sf.x, sf.y, sf.r, 0, Math.PI * 2);
               fgCtx.fill();
@@ -5926,7 +7834,20 @@
           }
         }
 
-        /* ---- Distant Origin Launch Flares (warm ignition pulse at village cottage / Chang'an eaves) ---- */
+        /* ---- Crowd Mode Organic Counter & Auto Remote Launches ---- */
+        if (crowdSimActive && currentScene !== "river") {
+          crowdTickAcc += dt;
+          if (crowdTickAcc >= 2.8) {
+            crowdTickAcc = 0;
+            crowdCount = clamp(crowdCount + Math.floor(rand(-3, 4)), 1006, 1068);
+            updateOnlineCount();
+          }
+          crowdLaunchAcc += dt;
+          if (crowdLaunchAcc >= 4.4) {
+            crowdLaunchAcc = 0;
+            releaseLight({ isRemote: true, moodKey: MOOD_KEYS[Math.floor(Math.random() * MOOD_KEYS.length)] });
+          }
+        }
         if (originFlares.length > 0) {
           fgCtx.save();
           fgCtx.globalCompositeOperation = "lighter";
@@ -5952,23 +7873,39 @@
             if (!l.converted) {
               l.converted = true;
               if (currentScene === "sky") {
+                if (!l.isRemote) {
+                  // Keep strictly 1 active personal star in the sky; past launches stay safely inside 我的星图!
+                  for (let k = skyStars.length - 1; k >= 0; k--) {
+                    if (skyStars[k].isMine) skyStars.splice(k, 1);
+                  }
+                }
+                const realCount = skyStars.filter((s) => s.isReal).length;
+                if (realCount >= MAX_REAL_NODES) {
+                  const rmIdx = skyStars.findIndex((s) => s.isReal && !s.isMine);
+                  if (rmIdx >= 0) skyStars.splice(rmIdx, 1);
+                }
                 skyStars.push({
                   id: `star_${++nodeSeq}`, nx: clamp(l.targetX / width, 0.08, 0.92), ny: clamp(l.targetY / height, 0.14, 0.5),
                   city: l.city || "", cityOffset: l.cityOffset ?? 8, localTime: l.localTime || "",
                   mood: l.moodKey, note: l.note || (l.isRemote ? "远处山村也亮起了一盏晚风。" : ""), timeLabel: "刚刚",
                   echoCount: 0, echoedByMe: false, isReal: true, isMine: !l.isRemote,
-                  radius: l.isRemote ? 2.6 : 3.2, baseAlpha: 0.98, twinkleSpeed: rand(0.9, 1.7), twinklePhase: rand(0, Math.PI * 2),
+                  radius: l.isRemote ? 2.6 : 2.55, baseAlpha: 0.98, twinkleSpeed: rand(0.9, 1.7), twinklePhase: rand(0, Math.PI * 2),
                   pulseSpeed: rand(0.55, 0.9), pulsePhase: rand(0, Math.PI * 2), boost: 1.45, bloom: 1.15,
                 });
                 updateOnlineCount();
                 spawnRipple(l.targetX, l.targetY, l.moodKey, { maxRadius: 72, duration: 1.5, alpha: 0.58, lineWidth: 1.1 });
-                playNodeSound(l.moodKey);
+                if (!l.isRemote) playNodeSound(l.moodKey);
               } else {
-                // Persist BOTH user & distant lanterns into floating Chang'an sky lanterns (zero abrupt pop-out!)
+                // Persist BOTH user & distant lanterns into floating Chang'an sky lanterns (max 16 + 1 active personal!)
                 const finalNx = clamp(l.x / width, 0.10, 0.90);
                 const finalNy = clamp(l.y / height, 0.10, 0.38);
-                const finalScale = l.destScale || (l.isRemote ? 0.36 : 0.44);
-                if (streetLanterns.length >= 16) {
+                const finalScale = l.destScale || (l.isRemote ? 0.36 : 0.36);
+                if (!l.isRemote) {
+                  for (let k = streetLanterns.length - 1; k >= 0; k--) {
+                    if (streetLanterns[k].isMine) streetLanterns.splice(k, 1);
+                  }
+                }
+                if (streetLanterns.length >= MAX_REAL_NODES) {
                   const rmIdx = streetLanterns.findIndex((item) => !item.isMine);
                   if (rmIdx >= 0) streetLanterns.splice(rmIdx, 1);
                 }
@@ -5996,7 +7933,15 @@
               }
               if (!l.isRemote) {
                 triggerSkyFlash(l.targetX, l.targetY, l.moodKey);
-                showWhisper(currentScene === "sky" ? "已化作村庄上空的一颗微光" : "天灯已汇入长安夜空，轻点可回应", 2700, MOODS[l.moodKey].color);
+                const msg = !l.note && !composeBtn.dataset.used
+                  ? "已更新你的主光（旧灯已收进星图）· 右侧「附言」可留一句"
+                  : (currentScene === "sky" ? "已化作村庄上空的主光，旧灯已收入星图" : "已汇入长安夜空，旧灯已收入星图");
+                showWhisper(msg, 3000, MOODS[l.moodKey].color);
+                if (!l.note && !composeBtn.dataset.used) {
+                  composeBtn.classList.remove("nudge");
+                  void composeBtn.offsetWidth;
+                  composeBtn.classList.add("nudge");
+                }
                 vibrate([10, 32, 16]);
               }
             }
@@ -6160,7 +8105,7 @@
 
             if (tp.t >= 1) {
               tetherPulses.splice(i, 1);
-              if (!tp.converge) {
+              if (!tp.converge && !tp.silent) {
                 if (tp.dir > 0 && activeMoment) {
                   // Peer received your tap -> glows warmly & gently taps back!
                   const pm = activeMoment;
@@ -6278,9 +8223,26 @@
         soundIconEl.innerHTML = soundEnabled
           ? '<path d="M11 5 6 9H3v6h3l5 4V5Z" /><path d="M15.5 8.5a5 5 0 0 1 0 7" />'
           : '<path d="M11 5 6 9H3v6h3l5 4V5Z" /><line x1="22" y1="9" x2="16" y2="15" /><line x1="16" y1="9" x2="22" y2="15" />';
-        if (soundEnabled) playNodeSound(currentMood);
+        if (soundEnabled) { ensureAudio(); playNodeSound(currentMood); }
+        else pauseAmbientMusic();
       });
 
+      const isDemoParam = /[?&]demo=1\b/.test(location.search);
+      if (isDemoParam && demoToggleBtn) demoToggleBtn.style.display = "inline-flex";
+      const logDemoBtn = document.getElementById("logDemoBtn");
+      if (logDemoBtn) {
+        logDemoBtn.addEventListener("click", () => {
+          closeLogSheet();
+          if (demoToggleBtn) demoToggleBtn.style.display = "inline-flex";
+          const isOpen = demoWrapEl.classList.add("open") || true;
+          if (demoToggleBtn) {
+            demoToggleBtn.classList.add("active");
+            demoToggleBtn.setAttribute("aria-expanded", "true");
+          }
+          const pPill = document.getElementById("pwaPill");
+          if (isOpen && pPill) pPill.classList.remove("show");
+        });
+      }
       demoToggleBtn.addEventListener("click", () => {
         const isOpen = demoWrapEl.classList.toggle("open");
         demoToggleBtn.classList.toggle("active", isOpen);
@@ -6330,6 +8292,63 @@
       if (logCloseBtn) logCloseBtn.addEventListener("click", closeLogSheet);
       if (logBackdropEl) logBackdropEl.addEventListener("click", (e) => { if (e.target === logBackdropEl) closeLogSheet(); });
       if (momentTapBtn) momentTapBtn.addEventListener("click", () => { ensureAudio(); sendTetherTap(); });
+      if (momentChatToggleBtn) momentChatToggleBtn.addEventListener("click", () => {
+        ensureAudio();
+        if (!momentChatEl) return;
+        const open = momentChatEl.classList.toggle("open");
+        if (open) {
+          renderMomentMsgs();
+          setTimeout(() => { if (momentInputEl) momentInputEl.focus(); }, 80);
+        }
+      });
+      if (momentChatCloseBtn) momentChatCloseBtn.addEventListener("click", () => {
+        if (momentChatEl) momentChatEl.classList.remove("open");
+        if (momentInputEl) momentInputEl.blur();
+      });
+      if (momentSendBtn) momentSendBtn.addEventListener("click", () => {
+        ensureAudio();
+        if (momentInputEl) sendMomentWhisper(momentInputEl.value);
+      });
+      if (momentInputEl) momentInputEl.addEventListener("keydown", (e) => {
+        if (e.key === "Enter") { e.preventDefault(); ensureAudio(); sendMomentWhisper(momentInputEl.value); }
+      });
+      momentChips.forEach((chip) => chip.addEventListener("click", () => {
+        ensureAudio();
+        sendMomentWhisper(chip.dataset.whisper || chip.textContent);
+      }));
+      if (hudHintEl) hudHintEl.addEventListener("click", () => { ensureAudio(); openWorldSheet(); });
+      if (worldPillBtn) worldPillBtn.addEventListener("click", () => { ensureAudio(); openWorldSheet(); });
+      if (worldCloseBtn) worldCloseBtn.addEventListener("click", closeWorldSheet);
+      if (worldBackdropEl) worldBackdropEl.addEventListener("click", (e) => { if (e.target === worldBackdropEl) closeWorldSheet(); });
+      if (worldDriftBtn) worldDriftBtn.addEventListener("click", () => {
+        ensureAudio();
+        closeWorldSheet();
+        driftToNextSky({ randomRealm: true });
+      });
+
+      if (simRotateBtn) simRotateBtn.addEventListener("click", () => {
+        ensureAudio();
+        driftToNextSky({ randomRealm: true });
+      });
+      if (simCrowdBtn) simCrowdBtn.addEventListener("click", () => {
+        ensureAudio();
+        crowdSimActive = !crowdSimActive;
+        simCrowdBtn.classList.toggle("highlight", crowdSimActive);
+        if (simCrowdLabel) simCrowdLabel.textContent = crowdSimActive ? "退出千人模拟" : "千人同在";
+        if (crowdSimActive) {
+          crowdCount = 1024 + Math.floor(rand(-8, 18));
+          crowdTickAcc = 0;
+          crowdLaunchAcc = 2.6;
+          seedCrowdSpecks();
+          updateOnlineCount();
+          showWhisper("已开启千人同在：全球 1,000+ 微光，本屏静留 12 盏主光", 3400, "#ffe1a6");
+        } else {
+          crowdSpecks.length = 0;
+          seedDepthRiver(currentRealmId);
+          updateOnlineCount();
+          showWhisper("已恢复普通区域实时人数", 2200, MOODS[currentMood].color);
+        }
+      });
       if (momentTwinBtn) momentTwinBtn.addEventListener("click", () => { ensureAudio(); launchTwinLantern(); });
       if (momentLeaveBtn) momentLeaveBtn.addEventListener("click", () => { ensureAudio(); endSilentMoment({ goodnight: true }); });
       if (noteCardShareBtn) noteCardShareBtn.addEventListener("click", (e) => {
@@ -6382,70 +8401,125 @@
       noteCardEl.addEventListener("click", (e) => { if (!e.target.closest("button")) hideNoteCard(); });
 
       function resetCharge() {
-        chargeState.active = false; chargeState.progress = 0;
-        launchBtn.classList.remove("charging");
+        chargeState.active = false; chargeState.progress = 0; chargeState.ready = false; chargeState.stage = 0;
+        launchBtn.classList.remove("charging", "charge-ready");
+        if (bottomDockEl) bottomDockEl.classList.remove("is-charging");
         launchFillEl.style.opacity = "0";
         launchFillEl.style.transform = "scale(0.18)";
         if (chargeRingProgEl) chargeRingProgEl.style.strokeDashoffset = String(RING_CIRC);
-        launchTextEl.textContent = SCENES[currentScene].launchText;
+        launchTextEl.textContent = isEn() ? "Hold to Light" : SCENES[currentScene].launchText;
       }
       launchBtn.addEventListener("pointerdown", (e) => {
         if (e.button !== undefined && e.button !== 0 && e.pointerType === "mouse") return;
+        if (litAwaitingChoice) return;
         ensureAudio();
+        hideNoteCard();
         chargeState.active = true; chargeState.pointerId = e.pointerId; chargeState.startedAt = performance.now();
-        chargeState.progress = 0; chargeState.gatherAcc = 0;
+        chargeState.progress = 0; chargeState.gatherAcc = 0; chargeState.ready = false; chargeState.stage = 0;
+        const promptPool = isEn() ? HOLD_PROMPTS_EN : HOLD_PROMPTS;
+        const prompt = promptPool[chargeState.promptIdx % promptPool.length];
+        chargeState.promptIdx += 1;
+        if (holdPromptTextEl) holdPromptTextEl.textContent = prompt;
+        if (holdPromptSubEl) holdPromptSubEl.textContent = isEn() ? "Hold steady as the camera draws close" : "慢慢举灯引燃 · 镜头将缓缓推近";
+        if (bottomDockEl) bottomDockEl.classList.add("is-charging");
+        cameraState.mode = "lighting";
         person.lanternHeld = 1; person.respawnTimer = 0;
-        launchBtn.classList.add("charging"); launchTextEl.textContent = "蓄光中 · 松手放飞"; vibrate(8);
+        launchBtn.classList.add("charging"); launchTextEl.textContent = isEn() ? "Lighting…" : "慢慢引燃…"; vibrate(8);
         try { launchBtn.setPointerCapture(e.pointerId); } catch {}
       });
       function endLaunch(e) {
         if (!chargeState.active || (e.pointerId !== undefined && e.pointerId !== chargeState.pointerId)) return;
-        const charged = chargeState.progress; resetCharge();
+        const charged = chargeState.progress;
+        const wasReady = chargeState.ready;
         try { if (e.pointerId !== undefined) launchBtn.releasePointerCapture(e.pointerId); } catch {}
-        if (e.type !== "pointercancel") {
-          launchBtn.classList.remove("released");
-          void launchBtn.offsetWidth;
-          launchBtn.classList.add("released");
-          releaseLight({ moodKey: currentMood, charged, isRemote: false });
+        if (wasReady || litAwaitingChoice) return; // Already entered lit choice state!
+        resetCharge();
+        if (e.type === "pointercancel") {
+          cameraState.mode = "pullback";
+          return;
         }
+        // Require holding until lit (~2.4s) so the cinematic lighting ritual feels deliberate!
+        cameraState.mode = "pullback";
+        vibrate(6);
+        showWhisper("再按住久一点，把这盏灯慢慢点亮", 2200, MOODS[currentMood].color);
       }
       launchBtn.addEventListener("pointerup", endLaunch);
       launchBtn.addEventListener("pointercancel", endLaunch);
 
+      if (litFlyBtn) litFlyBtn.addEventListener("click", () => {
+        ensureAudio();
+        launchFromLit({ note: "" });
+      });
+      if (litWriteBtn) litWriteBtn.addEventListener("click", () => {
+        ensureAudio();
+        litComposerPending = true;
+        if (litChoiceBarEl) litChoiceBarEl.classList.remove("show");
+        openComposer();
+      });
+      if (litCancelBtn) litCancelBtn.addEventListener("click", () => {
+        exitLitChoice({ resetCamera: true });
+        showWhisper("先轻轻放下，想放飞时再长按举灯", 2000, MOODS[currentMood].color);
+      });
+
       function openComposer() {
         composerBackdropEl.classList.add("open"); composerBackdropEl.setAttribute("aria-hidden", "false");
-        composerMetaEl.textContent = `${composerInputEl.value.length} / 40 · 上线接微信内容安全审核`;
+        composerMetaEl.textContent = `${composerInputEl.value.length} / 40 · 写给今夜的一句轻语`;
         setTimeout(() => composerInputEl.focus(), 160);
       }
       function closeComposer() {
         composerBackdropEl.classList.remove("open"); composerBackdropEl.setAttribute("aria-hidden", "true"); composerInputEl.blur();
+        if (litComposerPending && litAwaitingChoice) {
+          litComposerPending = false;
+          if (litChoiceBarEl) litChoiceBarEl.classList.add("show");
+        }
       }
-      composeBtn.addEventListener("click", () => { ensureAudio(); openComposer(); });
+      composeBtn.addEventListener("click", () => { ensureAudio(); composeBtn.dataset.used = "1"; composeBtn.classList.remove("nudge"); openComposer(); });
       composerCloseEl.addEventListener("click", closeComposer);
       composerBackdropEl.addEventListener("click", (e) => { if (e.target === composerBackdropEl) closeComposer(); });
-      composerInputEl.addEventListener("input", () => { composerMetaEl.textContent = `${composerInputEl.value.length} / 40 · 上线接微信内容安全审核`; });
+      composerInputEl.addEventListener("input", () => { composerMetaEl.textContent = `${composerInputEl.value.length} / 40 · 写给今夜的一句轻语`; });
       quickChips.forEach((chip) => {
         chip.addEventListener("click", () => {
           composerInputEl.value = chip.dataset.phrase || "";
-          composerMetaEl.textContent = `${composerInputEl.value.length} / 40 · 上线接微信内容安全审核`;
+          composerMetaEl.textContent = `${composerInputEl.value.length} / 40 · 写给今夜的一句轻语`;
           composerInputEl.focus();
         });
       });
       composerSubmitEl.addEventListener("click", () => {
         const text = composerInputEl.value.trim(); ensureAudio();
+        const fromLit = litAwaitingChoice || litComposerPending;
         if (text.length > 0) {
-          composerSubmitEl.disabled = true; composerSubmitEl.textContent = "轻检中…";
-          composerMetaEl.textContent = "正在通过内容安全检测（Demo 模拟）";
+          composerSubmitEl.disabled = true; composerSubmitEl.textContent = "轻置灯中…";
+          composerMetaEl.textContent = "正在把这句话折进灯火里";
           setTimeout(() => {
-            composerSubmitEl.textContent = "已通过 ✓";
+            composerSubmitEl.textContent = "已封好 ✓";
             setTimeout(() => {
               composerSubmitEl.disabled = false; composerSubmitEl.textContent = "举灯寄出";
-              composerInputEl.value = ""; closeComposer();
-              releaseLight({ note: text, moodKey: currentMood, charged: 0.45, isRemote: false });
+              composerInputEl.value = "";
+              litComposerPending = false;
+              closeComposer();
+              if (fromLit) {
+                launchFromLit({ note: text });
+              } else {
+                const launched = releaseLight({ note: text, moodKey: currentMood, charged: 0.75, isRemote: false });
+                if (launched && !prefersReducedMotion) {
+                  cameraState.mode = "follow";
+                  cameraState.lantern = launched;
+                }
+              }
             }, 220);
           }, 340);
         } else {
-          closeComposer(); releaseLight({ moodKey: currentMood, charged: 0.2, isRemote: false });
+          litComposerPending = false;
+          closeComposer();
+          if (fromLit) {
+            launchFromLit({ note: "" });
+          } else {
+            const launched = releaseLight({ moodKey: currentMood, charged: 0.35, isRemote: false });
+            if (launched && !prefersReducedMotion) {
+              cameraState.mode = "follow";
+              cameraState.lantern = launched;
+            }
+          }
         }
       });
 
@@ -6478,9 +8552,17 @@
         if (!skyPointer.active || (e.pointerId !== undefined && e.pointerId !== skyPointer.id)) return;
         clearSkyTimer();
         const wasLong = skyPointer.longPressed, x = skyPointer.lastX, y = skyPointer.lastY;
+        const dx = x - skyPointer.startX, dy = y - skyPointer.startY;
         skyPointer.active = false; skyPointer.longPressed = false;
         try { if (e.pointerId !== undefined) fgCanvas.releasePointerCapture(e.pointerId); } catch {}
         if (wasLong || e.type === "pointercancel") return;
+
+        // Horizontal swipe across open sky glides straight into another shard of 11 strangers!
+        if (Math.abs(dx) >= 58 && Math.abs(dy) < 56 && currentScene !== "river") {
+          ensureAudio();
+          driftToNextSky({ dir: dx < 0 ? 1 : -1 });
+          return;
+        }
 
         // Interactive cottage / pier / little person easter eggs!
         if (currentScene === "sky" && !customBgs.sky && Math.hypot(x - layout.cottageX, y - (layout.cottageY - 8)) < 46 * layout.cottageSc) {
@@ -6517,7 +8599,11 @@
       let resizeTimer = null;
       window.addEventListener("resize", () => { clearTimeout(resizeTimer); resizeTimer = setTimeout(handleResize, 100); });
       window.addEventListener("orientationchange", () => setTimeout(handleResize, 160));
-      document.addEventListener("visibilitychange", () => { isHidden = document.hidden; if (!isHidden) startLoop(); });
+      document.addEventListener("visibilitychange", () => {
+        isHidden = document.hidden;
+        if (isHidden) pauseAmbientMusic();
+        else { startLoop(); if (soundEnabled && ambientStarted) startAmbientMusic(); }
+      });
 
       /* ---------------------------------------------------------
        * 14. Bootstrap
@@ -6533,7 +8619,20 @@
       startLoop();
       // Arrival Ritual Veil fades smoothly after 2.4s (or immediately on tap)
       if (arrivalVeilEl) {
-        const dismissArrival = () => arrivalVeilEl.classList.add("hide");
+        let arrivalDone = false;
+        const dismissArrival = () => {
+          if (arrivalDone) return;
+          arrivalDone = true;
+          arrivalVeilEl.classList.add("hide");
+          // Gentle one-time first-visit onboarding whisper (never repeats after first launch!)
+          let onboarded = false;
+          try { onboarded = localStorage.getItem(ONBOARD_KEY) === "1"; } catch {}
+          if (!onboarded) {
+            setTimeout(() => {
+              showWhisper(isEn() ? "Hold the lantern below for 2 seconds to light it" : "长按下方的灯 2 秒，把火苗慢慢点亮", 4600, MOODS[currentMood].color);
+            }, 650);
+          }
+        };
         arrivalVeilEl.addEventListener("click", () => { ensureAudio(); dismissArrival(); });
         setTimeout(dismissArrival, 2400);
       }
@@ -6664,6 +8763,18 @@
       if (pwaBackdropEl) pwaBackdropEl.addEventListener("click", (e) => {
         if (e.target === pwaBackdropEl) closePwaGuide();
       });
+      const langToggleBtn = document.getElementById("langToggleBtn");
+      if (langToggleBtn) {
+        langToggleBtn.addEventListener("click", () => {
+          ensureAudio();
+          applyLanguage(isEn() ? "zh" : "en", { userSwitch: true });
+        });
+      }
+      applyLanguage(currentLang, { userSwitch: false });
+      updateRealmHud();
+      seedDepthRiver(currentRealmId);
+      updateOnlineCount();
+      setInterval(updateRealmHud, 60000);
     })();
   </script>
 </body>
